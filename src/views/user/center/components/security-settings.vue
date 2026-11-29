@@ -6,12 +6,16 @@
     <a-list-item>
       <UpdateEmail />
     </a-list-item>
+    <a-list-item>
+      <UpdateTwoFactor />
+    </a-list-item>
   </a-list>
 </template>
 
 <script lang="ts" setup>
   import UpdatePwd from './security-settings/update-pwd.vue';
   import UpdateEmail from './security-settings/update-email.vue';
+  import UpdateTwoFactor from './security-settings/update-two-factor.vue';
 </script>
 
 <script lang="ts">

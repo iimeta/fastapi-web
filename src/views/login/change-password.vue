@@ -23,7 +23,7 @@
           class="change-password-form"
           @submit="handleSubmit"
         >
-          <a-form-item field="oldPassword" hide-label>
+          <a-form-item v-if="!skipOldPassword" field="oldPassword" hide-label>
             <a-input-password
               v-model="form.oldPassword"
               :placeholder="$t('login.change_password.placeholder.old')"
@@ -85,6 +85,9 @@
 
   const loading = ref(false);
 
+  // 通过邮箱验证码登录且需强制修改密码时, 已验证邮箱归属, 无需输入原密码
+  const skipOldPassword = computed(() => !!userStore.skip_old_password);
+
   const form = reactive({
     oldPassword: '',
     newPassword: '',
@@ -93,12 +96,14 @@
 
   const rules = computed((): Record<string, FieldRule[]> => {
     return {
-      oldPassword: [
-        {
-          required: true,
-          message: t('login.change_password.error.required.old'),
-        },
-      ],
+      oldPassword: skipOldPassword.value
+        ? []
+        : [
+            {
+              required: true,
+              message: t('login.change_password.error.required.old'),
+            },
+          ],
       newPassword: [
         {
           required: true,
@@ -110,7 +115,7 @@
         },
         {
           validator: (value: string, callback: (arg?: string) => void) => {
-            if (value === form.oldPassword) {
+            if (!skipOldPassword.value && value === form.oldPassword) {
               callback(t('login.change_password.error.validator.new'));
             } else {
               callback();
@@ -154,6 +159,20 @@
     }
   };
 
+  /**
+   * 修改密码后保留当前会话, 未绑定二步认证的进入绑定页, 否则进入工作台, 进入工作台时与登录成功一致提示欢迎回来
+   */
+  const gotoNext = async () => {
+    await userStore.info();
+    if (userStore.need_bind_two_factor) {
+      Message.success(t('login.change_password.success'));
+      router.replace({ name: 'TwoFactor' });
+      return;
+    }
+    router.replace({ name: 'Workplace' });
+    Message.success(t('login.success'));
+  };
+
   const handleSubmit = ({
     errors,
   }: {
@@ -164,12 +183,11 @@
 
     loading.value = true;
     changePassword({
-      old_password: form.oldPassword,
+      old_password: skipOldPassword.value ? undefined : form.oldPassword,
       new_password: form.newPassword,
     })
       .then(() => {
-        Message.success(t('login.change_password.success'));
-        gotoLogin();
+        gotoNext();
       })
       .catch(() => {
         // 错误信息由拦截器统一提示
@@ -196,7 +214,7 @@
 
   .change-password-card {
     .subtitle {
-      color: @text-secondary-color;
+      color: rgb(var(--gray-8));
       font-size: 13px;
       line-height: 20px;
       padding: 8px 5px 0;

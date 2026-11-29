@@ -280,6 +280,27 @@
           {{ currentData.login_domain || '-' }}
         </span>
       </a-descriptions-item>
+      <a-descriptions-item :label="$t('user.detail.two_factor')">
+        <a-skeleton v-if="loading" :animation="true">
+          <a-skeleton-line :rows="1" />
+        </a-skeleton>
+        <span v-else>
+          <a-tag v-if="currentData.is_bind_two_factor" color="green">
+            {{ $t('user.dict.two_factor.true') }}
+          </a-tag>
+          <a-tag v-else color="gray">
+            {{ $t('user.dict.two_factor.false') }}
+          </a-tag>
+        </span>
+      </a-descriptions-item>
+      <a-descriptions-item :label="$t('user.detail.two_factor_bind_at')">
+        <a-skeleton v-if="loading" :animation="true">
+          <a-skeleton-line :rows="1" />
+        </a-skeleton>
+        <span v-else>
+          {{ currentData.two_factor_bind_at || '-' }}
+        </span>
+      </a-descriptions-item>
       <a-descriptions-item :label="$t('common.status')">
         <a-tag v-if="currentData.status === 1" color="green">
           {{ $t(`dict.status.${currentData.status}`) }}

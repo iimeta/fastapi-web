@@ -29,6 +29,10 @@ export interface LoginData {
 export interface LoginRes {
   token: string;
   need_change_password?: boolean;
+  skip_old_password?: boolean;
+  need_two_factor?: boolean;
+  need_bind_two_factor?: boolean;
+  two_factor_force?: boolean;
 }
 export function login(data: LoginData) {
   return axios.post<LoginRes>('/api/v1/auth/login', data);

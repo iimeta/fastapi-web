@@ -35,6 +35,7 @@ export interface UserPage {
   groups: string[];
   remark: string;
   status: number;
+  is_bind_two_factor: boolean;
 }
 export interface Paging {
   page: number;
@@ -154,6 +155,8 @@ export interface UserDetail {
   login_ip: string;
   login_time: string;
   login_domain: string;
+  is_bind_two_factor: boolean;
+  two_factor_bind_at: string;
   privacy?: UserPrivacy;
   log_privacy?: LogPrivacy;
   created_at: string;
@@ -209,6 +212,14 @@ export interface UserChangeStatus {
 
 export function submitUserChangeStatus(data: UserChangeStatus) {
   return axios.post('/api/v1/admin/user/change/status', data);
+}
+
+export interface UserResetTwoFactor {
+  id: string;
+}
+
+export function submitUserResetTwoFactor(data: UserResetTwoFactor) {
+  return axios.post('/api/v1/admin/user/reset/two/factor', data);
 }
 
 export interface UserRechargeParams {

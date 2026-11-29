@@ -208,6 +208,21 @@
           </template>
         </a-form-item>
         <a-form-item
+          v-if="configFormData.action === 'user_login_register'"
+          field="user_login_register.two_factor"
+          :label="$t('sys.config.label.two_factor')"
+          :rules="[
+            {
+              required: true,
+            },
+          ]"
+        >
+          <a-switch v-model="configFormData.user_login_register.two_factor" />
+          <template #extra>
+            {{ $t('sys.config.tip.two_factor') }}
+          </template>
+        </a-form-item>
+        <a-form-item
           v-for="(item, index) of configFormData.user_shield_error.errors"
           v-show="configFormData.action === 'user_shield_error'"
           :key="index"
@@ -379,6 +394,23 @@
           </template>
         </a-form-item>
         <a-form-item
+          v-if="configFormData.action === 'reseller_login_register'"
+          field="reseller_login_register.two_factor"
+          :label="$t('sys.config.label.two_factor')"
+          :rules="[
+            {
+              required: true,
+            },
+          ]"
+        >
+          <a-switch
+            v-model="configFormData.reseller_login_register.two_factor"
+          />
+          <template #extra>
+            {{ $t('sys.config.tip.two_factor') }}
+          </template>
+        </a-form-item>
+        <a-form-item
           v-for="(item, index) of configFormData.reseller_shield_error.errors"
           v-show="configFormData.action === 'reseller_shield_error'"
           :key="index"
@@ -532,6 +564,21 @@
           </a-input-number>
           <template #extra>
             {{ $t('sys.config.tip.password_expire_days') }}
+          </template>
+        </a-form-item>
+        <a-form-item
+          v-if="configFormData.action === 'admin_login'"
+          field="admin_login.two_factor"
+          :label="$t('sys.config.label.two_factor')"
+          :rules="[
+            {
+              required: true,
+            },
+          ]"
+        >
+          <a-switch v-model="configFormData.admin_login.two_factor" />
+          <template #extra>
+            {{ $t('sys.config.tip.two_factor') }}
           </template>
         </a-form-item>
         <a-form-item

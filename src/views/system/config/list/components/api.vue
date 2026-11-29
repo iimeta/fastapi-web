@@ -972,81 +972,28 @@
           </a-button>
         </a-form-item>
         <a-form-item
-          v-for="(item, index) of configFormData.service_unavailable
-            .ip_whitelist"
-          v-show="configFormData.action === 'service_unavailable'"
-          :key="index"
-          :field="`service_unavailable.ip_whitelist[${index}]`"
-          :label="`${index + 1}. ` + $t('common.ip_whitelist')"
-          :rules="[
-            {
-              required: true,
-              message: $t(
-                'sys.config.error.required.service_unavailable.ip_whitelist'
-              ),
-            },
-          ]"
-          :label-col-style="fieldLabelColStyle"
+          v-if="configFormData.action === 'service_unavailable'"
+          field="service_unavailable.ip_whitelist"
+          :label="$t('common.ip_whitelist')"
         >
-          <a-input
-            v-model="configFormData.service_unavailable.ip_whitelist[index]"
+          <a-textarea
+            v-model="serviceUnavailableIpWhitelist"
             :placeholder="
               $t('sys.config.placeholder.service_unavailable.ip_whitelist')
             "
-            allow-clear
-            class="field-input field-input-ip"
+            :auto-size="{ minRows: 10, maxRows: 10 }"
           />
-          <a-button
-            type="primary"
-            shape="circle"
-            class="field-action-button"
-            @click="handleServiceUnavailableAdd()"
-          >
-            <icon-plus />
-          </a-button>
-          <a-button
-            type="secondary"
-            shape="circle"
-            @click="handleServiceUnavailableDel(index)"
-          >
-            <icon-minus />
-          </a-button>
         </a-form-item>
         <a-form-item
-          v-for="(item, index) of configFormData.general_api.ip_whitelist"
-          v-show="configFormData.action === 'general_api'"
-          :key="index"
-          :field="`general_api.ip_whitelist[${index}]`"
-          :label="`${index + 1}. ` + $t('common.ip_whitelist')"
-          :rules="[
-            {
-              required: true,
-              message: $t('sys.config.error.required.general_api.ip_whitelist'),
-            },
-          ]"
-          :label-col-style="fieldLabelColStyle"
+          v-if="configFormData.action === 'general_api'"
+          field="general_api.ip_whitelist"
+          :label="$t('common.ip_whitelist')"
         >
-          <a-input
-            v-model="configFormData.general_api.ip_whitelist[index]"
+          <a-textarea
+            v-model="generalApiIpWhitelist"
             :placeholder="$t('sys.config.placeholder.general_api.ip_whitelist')"
-            allow-clear
-            class="field-input field-input-ip"
+            :auto-size="{ minRows: 10, maxRows: 10 }"
           />
-          <a-button
-            type="primary"
-            shape="circle"
-            class="field-action-button"
-            @click="handleGeneralApiAdd()"
-          >
-            <icon-plus />
-          </a-button>
-          <a-button
-            type="secondary"
-            shape="circle"
-            @click="handleGeneralApiDel(index)"
-          >
-            <icon-minus />
-          </a-button>
         </a-form-item>
         <a-form-item
           v-for="(item, index) of configFormData.api.apis"
@@ -1671,6 +1618,10 @@
     image_storage: {},
   } as SysConfigUpdate);
 
+  // IP白名单在表单中按一行一个编辑, 提交时再转换为数组
+  const serviceUnavailableIpWhitelist = ref('');
+  const generalApiIpWhitelist = ref('');
+
   const defaultLogPrivacy = (): LogPrivacy => ({
     is_enable_request: true,
     is_default_enable_request: false,
@@ -1736,17 +1687,13 @@
     ) {
       handleNotShieldErrorAdd();
     }
-    if (
-      sysConfigItem.action === 'service_unavailable' &&
-      configFormData.value.service_unavailable.ip_whitelist.length === 0
-    ) {
-      handleServiceUnavailableAdd();
+    if (sysConfigItem.action === 'service_unavailable') {
+      serviceUnavailableIpWhitelist.value =
+        configFormData.value.service_unavailable.ip_whitelist?.join('\n') || '';
     }
-    if (
-      sysConfigItem.action === 'general_api' &&
-      configFormData.value.general_api.ip_whitelist.length === 0
-    ) {
-      handleGeneralApiAdd();
+    if (sysConfigItem.action === 'general_api') {
+      generalApiIpWhitelist.value =
+        configFormData.value.general_api.ip_whitelist?.join('\n') || '';
     }
     if (
       sysConfigItem.action === 'api' &&
@@ -1831,6 +1778,14 @@
             .map((id: any) => Number(id))
             .filter((id: number) => Number.isInteger(id) && id > 0);
       }
+      if (configFormData.value.action === 'service_unavailable') {
+        configFormData.value.service_unavailable.ip_whitelist =
+          serviceUnavailableIpWhitelist.value.split('\n');
+      }
+      if (configFormData.value.action === 'general_api') {
+        configFormData.value.general_api.ip_whitelist =
+          generalApiIpWhitelist.value.split('\n');
+      }
       await submitSysConfigUpdate(configFormData.value);
       done();
       Message.success(t('success.operate'));
@@ -1898,26 +1853,6 @@
     ) {
       handleNotShieldErrorDel(
         configFormData.value.not_shield_error.errors.length - 1
-      );
-    }
-    if (
-      configFormData.value.service_unavailable.ip_whitelist.length > 0 &&
-      !configFormData.value.service_unavailable.ip_whitelist[
-        configFormData.value.service_unavailable.ip_whitelist.length - 1
-      ]
-    ) {
-      handleServiceUnavailableDel(
-        configFormData.value.service_unavailable.ip_whitelist.length - 1
-      );
-    }
-    if (
-      configFormData.value.general_api.ip_whitelist.length > 0 &&
-      !configFormData.value.general_api.ip_whitelist[
-        configFormData.value.general_api.ip_whitelist.length - 1
-      ]
-    ) {
-      handleGeneralApiDel(
-        configFormData.value.general_api.ip_whitelist.length - 1
       );
     }
     if (
@@ -2159,22 +2094,6 @@
     configFormData.value.not_shield_error.errors.splice(index, 1);
   };
 
-  const handleServiceUnavailableAdd = () => {
-    configFormData.value.service_unavailable.ip_whitelist.push('');
-  };
-
-  const handleServiceUnavailableDel = (index: number) => {
-    configFormData.value.service_unavailable.ip_whitelist.splice(index, 1);
-  };
-
-  const handleGeneralApiAdd = () => {
-    configFormData.value.general_api.ip_whitelist.push('');
-  };
-
-  const handleGeneralApiDel = (index: number) => {
-    configFormData.value.general_api.ip_whitelist.splice(index, 1);
-  };
-
   const handleApiAdd = () => {
     configFormData.value.api.apis.push({
       name: '',
@@ -2253,10 +2172,6 @@
 
   .field-input-error {
     width: 42%;
-  }
-
-  .field-input-ip {
-    width: 84%;
   }
 
   .field-input-api-name {

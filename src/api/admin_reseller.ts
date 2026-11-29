@@ -33,6 +33,7 @@ export interface ResellerPage {
   groups: string[];
   remark: string;
   status: number;
+  is_bind_two_factor: boolean;
 }
 export interface Paging {
   page: number;
@@ -115,6 +116,8 @@ export interface ResellerDetail {
   login_ip: string;
   login_time: string;
   login_domain: string;
+  is_bind_two_factor: boolean;
+  two_factor_bind_at: string;
   created_at: string;
   updated_at: string;
 }
@@ -167,6 +170,14 @@ export interface ResellerChangeStatus {
 
 export function submitResellerChangeStatus(data: ResellerChangeStatus) {
   return axios.post('/api/v1/admin/reseller/change/status', data);
+}
+
+export interface ResellerResetTwoFactor {
+  id: string;
+}
+
+export function submitResellerResetTwoFactor(data: ResellerResetTwoFactor) {
+  return axios.post('/api/v1/admin/reseller/reset/two/factor', data);
 }
 
 export interface ResellerRechargeParams {

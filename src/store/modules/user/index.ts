@@ -23,6 +23,10 @@ const useUserStore = defineStore('user', {
     role: '',
     rid: undefined,
     need_change_password: false,
+    skip_old_password: false,
+    need_two_factor: false,
+    need_bind_two_factor: false,
+    two_factor_force: false,
   }),
 
   getters: {
@@ -53,6 +57,10 @@ const useUserStore = defineStore('user', {
       const res = await getUserInfo();
       this.setInfo(res.data);
       this.need_change_password = !!res.data.need_change_password;
+      this.skip_old_password = !!res.data.skip_old_password;
+      this.need_two_factor = !!res.data.need_two_factor;
+      this.need_bind_two_factor = !!res.data.need_bind_two_factor;
+      this.two_factor_force = !!res.data.two_factor_force;
     },
 
     // Login
@@ -62,6 +70,10 @@ const useUserStore = defineStore('user', {
         setToken(res.data.token);
         setRole(loginForm.channel);
         this.need_change_password = !!res.data.need_change_password;
+        this.skip_old_password = !!res.data.skip_old_password;
+        this.need_two_factor = !!res.data.need_two_factor;
+        this.need_bind_two_factor = !!res.data.need_bind_two_factor;
+        this.two_factor_force = !!res.data.two_factor_force;
         return res.data;
       } catch (err) {
         clearToken();

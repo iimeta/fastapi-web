@@ -146,7 +146,7 @@
     margin-top: 20px;
     padding: 0 5px;
     :deep(.arco-divider-text) {
-      color: @text-secondary-color;
+      color: rgb(var(--gray-8));
       font-size: 12px;
       font-weight: 400;
       line-height: 20px;

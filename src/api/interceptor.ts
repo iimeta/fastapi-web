@@ -87,6 +87,21 @@ axios.interceptors.response.use(
       return Promise.reject(error);
     }
 
+    // 需先验证或绑定二步认证时, 后端返回 403 + 461/462, 跳转到二步认证页
+    if (
+      error.response?.status === 403 &&
+      [461, 462].includes(error.response?.data?.code)
+    ) {
+      if (window.location.pathname !== '/two-factor') {
+        Message.warning({
+          content: error.response.data.message,
+          duration: 5 * 1000,
+        });
+        window.location.href = '/two-factor';
+      }
+      return Promise.reject(error);
+    }
+
     if ([401, 403].includes(error.response.status)) {
       if (error.config.url !== '/api/v1/user/info') {
         Message.error({

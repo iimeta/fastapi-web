@@ -109,6 +109,7 @@ export interface UserLoginRegister {
   session_expire: number;
   first_login_change_password: boolean;
   password_expire_days: number;
+  two_factor: boolean;
 }
 
 export interface UserShieldError {
@@ -125,6 +126,7 @@ export interface ResellerLoginRegister {
   session_expire: number;
   first_login_change_password: boolean;
   password_expire_days: number;
+  two_factor: boolean;
 }
 
 export interface ResellerShieldError {
@@ -140,6 +142,18 @@ export interface AdminLogin {
   path: string;
   first_login_change_password: boolean;
   password_expire_days: number;
+  two_factor: boolean;
+}
+
+export interface TwoFactor {
+  open: boolean;
+  force: boolean;
+  max_failures: number;
+  lock_minutes: number;
+}
+
+export interface IpBlacklist {
+  ips: string[];
 }
 
 export interface AutoDisabledError {
@@ -395,6 +409,8 @@ export interface SysConfigDetail {
   log: Log;
   user_login_register: UserLoginRegister;
   admin_login: AdminLogin;
+  two_factor: TwoFactor;
+  ip_blacklist: IpBlacklist;
   user_shield_error: UserShieldError;
   reseller_login_register: ResellerLoginRegister;
   reseller_shield_error: ResellerShieldError;
@@ -445,6 +461,8 @@ export interface SysConfigUpdate {
   reseller_login_register: ResellerLoginRegister;
   reseller_shield_error: ResellerShieldError;
   admin_login: AdminLogin;
+  two_factor: TwoFactor;
+  ip_blacklist: IpBlacklist;
   auto_disabled_error: AutoDisabledError;
   auto_enable_error: AutoEnableError;
   auto_retry_error: AutoRetryError;

@@ -382,6 +382,19 @@
           <a-button
             type="text"
             size="small"
+            :disabled="!record.is_bind_two_factor"
+            @click="
+              handleResellerResetTwoFactor({
+                id: record.id,
+                name: record.name,
+              })
+            "
+          >
+            {{ $t('reseller.button.reset_two_factor') }}
+          </a-button>
+          <a-button
+            type="text"
+            size="small"
             @click="
               handleResellerDelete({
                 id: record.id,
@@ -671,6 +684,7 @@
     submitResellerChangeQuotaExpire,
     ResellerChangeStatus,
     submitResellerChangeStatus,
+    submitResellerResetTwoFactor,
     ResellerBatchOperate,
     submitResellerBatchOperate,
   } from '@/api/admin_reseller';
@@ -832,7 +846,7 @@
       dataIndex: 'operations',
       slotName: 'operations',
       align: 'center',
-      width: 200,
+      width: 280,
     },
   ]);
 
@@ -1025,6 +1039,34 @@
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleResellerResetTwoFactor = (params: {
+    id: string;
+    name: string;
+  }) => {
+    Modal.warning({
+      title: t('modal.warning.title'),
+      titleAlign: 'center',
+      content: `${t('reseller.placeholder.are_you_sure_reset_two_factor')}: ${
+        params.name
+      }?`,
+      okText: t('button.ok'),
+      cancelText: t('button.cancel'),
+      hideCancel: false,
+      onOk: async () => {
+        setLoading(true);
+        try {
+          await submitResellerResetTwoFactor({ id: params.id });
+          Message.success(t('success.operate'));
+          onPageChange(pagination.current);
+        } catch (err) {
+          // you can report use errorHandler or other
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
   };
 
   const quotaQuick = ref(0);

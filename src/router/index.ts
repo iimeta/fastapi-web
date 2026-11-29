@@ -49,6 +49,15 @@ const router = createRouter({
       },
     },
     {
+      path: '/two-factor',
+      name: 'TwoFactor',
+      component: () => import('@/views/login/two-factor.vue'),
+      meta: {
+        requiresAuth: true,
+        hideInMenu: true,
+      },
+    },
+    {
       path: '/user-agreement',
       name: 'UserAgreement',
       component: () => import('@/views/login/components/user-agreement.vue'),

@@ -9,7 +9,7 @@ export function updateInfo(data: UpdateInfoData) {
 }
 
 export interface ChangePasswordData {
-  old_password: string;
+  old_password?: string;
   new_password: string;
 }
 
@@ -85,4 +85,50 @@ export function getPrivacySettings() {
 
 export function updatePrivacySettings(data: UserPrivacy) {
   return axios.post<UserPrivacyRes>('/api/v1/user/privacy', data);
+}
+
+export interface TwoFactorInfo {
+  open: boolean;
+  force: boolean;
+  is_bind: boolean;
+  bind_at?: string;
+  account?: string;
+}
+
+export function getTwoFactorInfo() {
+  return axios.get<TwoFactorInfo>('/api/v1/user/two/factor/info');
+}
+
+export interface TwoFactorSecret {
+  secret: string;
+  url: string;
+}
+
+export function getTwoFactorSecret() {
+  return axios.post<TwoFactorSecret>('/api/v1/user/two/factor/secret');
+}
+
+export interface TwoFactorBindData {
+  code: string;
+  old_code?: string;
+}
+
+export function bindTwoFactor(data: TwoFactorBindData) {
+  return axios.post('/api/v1/user/two/factor/bind', data);
+}
+
+export interface TwoFactorCodeData {
+  code: string;
+}
+
+export function verifyTwoFactor(data: TwoFactorCodeData) {
+  return axios.post('/api/v1/user/two/factor/verify', data);
+}
+
+export function skipTwoFactor() {
+  return axios.post('/api/v1/user/two/factor/skip');
+}
+
+export function unbindTwoFactor(data: TwoFactorCodeData) {
+  return axios.post('/api/v1/user/two/factor/unbind', data);
 }

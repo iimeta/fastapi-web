@@ -100,8 +100,17 @@
         })
         .then((res) => {
           window.localStorage.setItem('userRole', 'admin');
+          // 已绑定二步认证的先验证动态码, 未绑定的先修改密码再绑定
+          if (res?.need_two_factor) {
+            router.push({ name: 'TwoFactor' });
+            return;
+          }
           if (res?.need_change_password) {
             router.push({ name: 'ChangePassword' });
+            return;
+          }
+          if (res?.need_bind_two_factor) {
+            router.push({ name: 'TwoFactor' });
             return;
           }
           const { redirect, ...othersQuery } = router.currentRoute.value.query;

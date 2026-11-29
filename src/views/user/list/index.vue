@@ -384,6 +384,19 @@
           <a-button
             type="text"
             size="small"
+            :disabled="!record.is_bind_two_factor"
+            @click="
+              handleUserResetTwoFactor({
+                id: record.id,
+                name: record.name,
+              })
+            "
+          >
+            {{ $t('user.button.reset_two_factor') }}
+          </a-button>
+          <a-button
+            type="text"
+            size="small"
             @click="
               handleUserDelete({
                 id: record.id,
@@ -676,6 +689,7 @@
     submitUserChangeQuotaExpire,
     UserChangeStatus,
     submitUserChangeStatus,
+    submitUserResetTwoFactor,
     UserBatchOperate,
     submitUserBatchOperate,
   } from '@/api/admin_user';
@@ -829,7 +843,7 @@
       dataIndex: 'operations',
       slotName: 'operations',
       align: 'center',
-      width: 200,
+      width: 280,
     },
   ]);
 
@@ -1036,6 +1050,31 @@
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleUserResetTwoFactor = (params: { id: string; name: string }) => {
+    Modal.warning({
+      title: t('modal.warning.title'),
+      titleAlign: 'center',
+      content: `${t('user.placeholder.are_you_sure_reset_two_factor')}: ${
+        params.name
+      }?`,
+      okText: t('button.ok'),
+      cancelText: t('button.cancel'),
+      hideCancel: false,
+      onOk: async () => {
+        setLoading(true);
+        try {
+          await submitUserResetTwoFactor({ id: params.id });
+          Message.success(t('success.operate'));
+          onPageChange(pagination.current);
+        } catch (err) {
+          // you can report use errorHandler or other
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
   };
 
   const quotaQuick = ref(0);

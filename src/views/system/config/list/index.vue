@@ -24,6 +24,7 @@
                   <Task />
                   <API />
                   <Resource />
+                  <Security />
                 </a-tab-pane>
                 <a-tab-pane key="1" :title="$t('sys.config.tab.title.global')">
                   <Global />
@@ -43,6 +44,12 @@
                 >
                   <Resource />
                 </a-tab-pane>
+                <a-tab-pane
+                  key="6"
+                  :title="$t('sys.config.tab.title.security')"
+                >
+                  <Security />
+                </a-tab-pane>
               </a-tabs>
             </a-col>
           </a-row>
@@ -58,6 +65,7 @@
   import Task from './components/task.vue';
   import API from './components/api.vue';
   import Resource from './components/resource.vue';
+  import Security from './components/security.vue';
   import { provideSysConfig } from './composables/use-sys-config';
 
   provideSysConfig();
