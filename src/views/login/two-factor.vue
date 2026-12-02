@@ -352,6 +352,15 @@
       :deep(.arco-input-wrapper) {
         width: 48px;
         height: 48px;
+
+        // 动态码输入框使用白色背景, 加细边框区分
+        background-color: #fff;
+        border-color: var(--color-border-2);
+
+        &:hover,
+        &:focus-within {
+          background-color: #fff;
+        }
       }
 
       :deep(.arco-input) {
