@@ -1,6 +1,6 @@
 import axios from 'axios';
 import qs from 'query-string';
-import type { TimeRule } from './common';
+import type { BindGroup } from './app';
 
 export interface AppKeyCreate {
   app_id: any;
@@ -29,6 +29,7 @@ export interface AppKeyConfig {
   reset_mode: string;
   is_bind_group: boolean;
   group: string;
+  groups?: string[];
   ip_whitelist: string;
   ip_blacklist: string;
   remark: string;
@@ -49,8 +50,7 @@ export interface AppKeyPage {
   quota: number;
   models: string[];
   model_names: string[];
-  group_name: string;
-  group_time_rules: TimeRule[];
+  group_infos?: BindGroup[];
   ip_whitelist: string[];
   ip_blacklist: string[];
   status: number;
@@ -115,8 +115,8 @@ export interface AppKeyDetail {
   next_reset_at: string;
   is_bind_group: boolean;
   group: string;
-  group_name: string;
-  group_time_rules: TimeRule[];
+  groups?: string[];
+  group_infos?: BindGroup[];
   ip_whitelist: string[];
   ip_blacklist: string[];
   status: number;
@@ -179,6 +179,7 @@ export interface AppKeyBatchOperate {
   reset_mode?: string;
   is_bind_group?: boolean;
   group?: string;
+  groups?: string[];
   ip_whitelist?: string;
   ip_blacklist?: string;
   remark?: string;

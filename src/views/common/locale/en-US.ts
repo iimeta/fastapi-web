@@ -26,6 +26,7 @@ export default {
   'common.ungrouped': 'Ungrouped',
   'common.groups': 'Group Permissions',
   'common.bind_group': 'Bind Group',
+  'common.group_sort_tip': 'Drag to reorder. When a request fails, the next group in this order is tried.',
   'common.bind_models': 'Bind Models',
   'common.bind_model_agents': 'Bind Model Agents',
   'common.limit_quota': 'Limit Quota',

@@ -410,7 +410,7 @@
 
       <a-modal
         v-model:visible="visible"
-        :width="726"
+        :width="788"
         :title="$t('app.key.form.title.key_config')"
         :ok-text="$t('button.save')"
         :body-style="keyConfigModalBodyStyle"
@@ -456,6 +456,27 @@
               </a-checkbox>
             </a-space>
           </a-form-item>
+          <a-form-item field="is_bind_group" :label="$t('common.bind_group')">
+            <a-switch v-model="formData.is_bind_group" />
+          </a-form-item>
+          <a-form-item
+            v-if="formData.is_bind_group"
+            field="groups"
+            :label="$t('common.groups')"
+            :rules="[
+              {
+                required: true,
+                type: 'array',
+                message: $t('app.error.required.group'),
+              },
+            ]"
+          >
+            <GroupSortSelect
+              v-model="formData.groups"
+              :groups="groups"
+              :placeholder="$t('app.key.placeholder.group')"
+            />
+          </a-form-item>
           <a-form-item field="models" :label="$t('common.models')">
             <model-select
               v-model="formData.models"
@@ -491,6 +512,7 @@
             <a-radio-group type="button" @change="handleQuotaQuickChange">
               <a-radio :value="10"> <Quota :model-value="10" /> </a-radio>
               <a-radio :value="20"> <Quota :model-value="20" /> </a-radio>
+              <a-radio :value="30"> <Quota :model-value="30" /> </a-radio>
               <a-radio :value="50"> <Quota :model-value="50" /> </a-radio>
               <a-radio :value="100"> <Quota :model-value="100" /> </a-radio>
               <a-radio :value="200"> <Quota :model-value="200" /> </a-radio>
@@ -644,6 +666,7 @@
             <a-radio-group type="button" @change="handleResetQuotaQuickChange">
               <a-radio :value="10"> <Quota :model-value="10" /> </a-radio>
               <a-radio :value="20"> <Quota :model-value="20" /> </a-radio>
+              <a-radio :value="30"> <Quota :model-value="30" /> </a-radio>
               <a-radio :value="50"> <Quota :model-value="50" /> </a-radio>
               <a-radio :value="100"> <Quota :model-value="100" /> </a-radio>
               <a-radio :value="200"> <Quota :model-value="200" /> </a-radio>
@@ -696,13 +719,16 @@
           >
             <a-radio-group type="button" @change="handleCyclePeriodQuickChange">
               <a-radio :value="1">
-                1<span class="hour">{{ $t('unit.hour') }}</span>
+                1<span class="">{{ $t('unit.hour') }}</span>
+              </a-radio>
+              <a-radio :value="2">
+                2<span class="">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="3">
-                3<span class="hour">{{ $t('unit.hour') }}</span>
+                3<span class="">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="5">
-                5<span class="hour">{{ $t('unit.hour') }}</span>
+                5<span class="">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="8">
                 8<span class="hour">{{ $t('unit.hour') }}</span>
@@ -711,20 +737,13 @@
                 12<span class="hour">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="24">
-                24<span class="app-list-hour-label app-list-hour-label--wide">{{
-                  $t('unit.hour')
-                }}</span>
+                24<span class="hour">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="72">
-                72<span class="app-list-hour-label app-list-hour-label--wide">{{
-                  $t('unit.hour')
-                }}</span>
+                72<span class="hour">{{ $t('unit.hour') }}</span>
               </a-radio>
               <a-radio :value="168">
-                168<span
-                  class="app-list-hour-label app-list-hour-label--extra-wide"
-                  >{{ $t('unit.hour') }}</span
-                >
+                168<span class="hour">{{ $t('unit.hour') }}</span>
               </a-radio>
             </a-radio-group>
           </a-form-item>
@@ -744,6 +763,9 @@
               </a-radio>
               <a-radio :value="3">
                 3<span class="day">{{ $t('unit.day') }}</span>
+              </a-radio>
+              <a-radio :value="4">
+                4<span class="day">{{ $t('unit.day') }}</span>
               </a-radio>
               <a-radio :value="5">
                 5<span class="day">{{ $t('unit.day') }}</span>
@@ -770,76 +792,6 @@
                 }}</span>
               </a-radio>
             </a-radio-group>
-          </a-form-item>
-          <a-form-item field="is_bind_group" :label="$t('common.bind_group')">
-            <a-switch v-model="formData.is_bind_group" />
-          </a-form-item>
-          <a-form-item
-            v-if="formData.is_bind_group"
-            field="group"
-            :label="$t('common.groups')"
-            :rules="[
-              {
-                required: true,
-                message: $t('app.error.required.group'),
-              },
-            ]"
-          >
-            <a-select
-              v-model="formData.group"
-              :placeholder="$t('app.key.placeholder.group')"
-              :scrollbar="false"
-              allow-search
-              allow-clear
-            >
-              <template #label>
-                <div
-                  v-if="selectedGroup"
-                  class="app-form-group-option app-form-group-option--selected"
-                >
-                  <div class="app-form-group-option--content">
-                    <span class="app-form-group-option--name">
-                      {{ selectedGroup.name }}
-                    </span>
-                  </div>
-                  <span class="app-form-group-option--discount">
-                    <a-tag
-                      v-if="getGroupDiscountText(selectedGroup)"
-                      size="small"
-                      :color="getGroupDiscountColor(selectedGroup)"
-                    >
-                      {{ getGroupDiscountText(selectedGroup) }}
-                    </a-tag>
-                  </span>
-                </div>
-              </template>
-              <a-option
-                v-for="item in groups"
-                :key="item.id"
-                :value="item.id"
-                :label="item.name"
-              >
-                <div class="app-form-group-option">
-                  <div class="app-form-group-option--content">
-                    <span class="app-form-group-option--name">{{
-                      item.name
-                    }}</span>
-                    <span class="app-form-group-option--remark">{{
-                      item.remark
-                    }}</span>
-                  </div>
-                  <span class="app-form-group-option--discount">
-                    <a-tag
-                      v-if="getGroupDiscountText(item)"
-                      size="small"
-                      :color="getGroupDiscountColor(item)"
-                    >
-                      {{ getGroupDiscountText(item) }}
-                    </a-tag>
-                  </span>
-                </div>
-              </a-option>
-            </a-select>
           </a-form-item>
           <a-form-item
             field="ip_whitelist"
@@ -926,6 +878,7 @@
   import { queryModelList, ModelList } from '@/api/model';
   import ModelSelect from '@/components/model-select/index.vue';
   import { queryGroupList, GroupList } from '@/api/group';
+  import GroupSortSelect from '@/components/group-sort-select/index.vue';
   import Models from '@/views/common/models.vue';
   import Quota from '@/views/common/quota.vue';
   import Detail from '../detail/index.vue';
@@ -1215,45 +1168,6 @@
   getModelList();
 
   const groups = ref<GroupList[]>([]);
-  const selectedGroup = computed(() =>
-    groups.value.find((item) => item.id === formData.value.group)
-  );
-
-  const getDiscountRange = (rules: any[]) => {
-    const discounts = rules.map((r: any) => r.discount);
-    const min = Math.min(...discounts);
-    const max = Math.max(...discounts);
-    return `${formatDiscountText(min)}~${formatDiscountText(max)}`;
-  };
-
-  const formatDiscountText = (discount: number) =>
-    `${Number((discount / 100).toFixed(10))}x`;
-
-  const getGroupDiscountText = (group: GroupList) => {
-    if (!group.time_rules?.length) {
-      return '';
-    }
-    if (group.time_rules.length === 1) {
-      return formatDiscountText(group.time_rules[0].discount);
-    }
-    return getDiscountRange(group.time_rules);
-  };
-
-  // 按分组最大倍率决定标签颜色: <=1 绿, >1且<=4 蓝, >4 紫
-  const getGroupDiscountColor = (group: GroupList) => {
-    if (!group.time_rules?.length) {
-      return 'gray';
-    }
-    const maxDiscount = Math.max(...group.time_rules.map((r) => r.discount));
-    const maxRate = maxDiscount / 100;
-    if (maxRate <= 1) {
-      return 'green';
-    }
-    if (maxRate <= 4) {
-      return 'arcoblue';
-    }
-    return 'purple';
-  };
 
   const getGroupList = async () => {
     try {
@@ -1298,6 +1212,7 @@
     billing_methods: [1],
     period_unit: 'day',
     reset_mode: 'natural',
+    is_bind_group: true,
   } as AppKeyConfig);
 
   const handleQuotaQuickChange = (quota: number) => {
@@ -1311,6 +1226,8 @@
     formData.value.quota_expires_rule = '1';
     formData.value.quota_expires_at = '';
     formData.value.quota_expires_minutes = ref();
+    // 新建密钥时绑定分组默认打开
+    formData.value.is_bind_group = true;
     visible.value = true;
   };
 

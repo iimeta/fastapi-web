@@ -26,6 +26,7 @@ export default {
   'common.ungrouped': '未分組',
   'common.groups': '分組權限',
   'common.bind_group': '綁定分組',
+  'common.group_sort_tip': '拖動調整順序, 請求失敗時按此順序切換到下一個分組重試',
   'common.bind_models': '綁定模型',
   'common.bind_model_agents': '綁定模型代理',
   'common.limit_quota': '限制額度',

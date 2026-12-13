@@ -2,6 +2,12 @@ import axios from 'axios';
 import qs from 'query-string';
 import type { TimeRule } from './common';
 
+export interface BindGroup {
+  id: string;
+  name: string;
+  time_rules: TimeRule[];
+}
+
 export interface AppCreate {
   user_id: any;
   name: string;
@@ -16,6 +22,7 @@ export interface AppCreate {
   reset_mode: string;
   is_bind_group: boolean;
   group: string;
+  groups?: string[];
   ip_whitelist: string;
   ip_blacklist: string;
   is_create_key: boolean;
@@ -109,8 +116,8 @@ export interface AppDetail {
   next_reset_at: string;
   is_bind_group: boolean;
   group: string;
-  group_name: string;
-  group_time_rules: TimeRule[];
+  groups?: string[];
+  group_infos?: BindGroup[];
   ip_whitelist: string[];
   ip_blacklist: string[];
   status: number;
@@ -147,6 +154,7 @@ export interface AppUpdateAdvanced {
   reset_mode: string;
   is_bind_group: boolean;
   group: string;
+  groups?: string[];
   ip_whitelist: string;
   ip_blacklist: string;
 }

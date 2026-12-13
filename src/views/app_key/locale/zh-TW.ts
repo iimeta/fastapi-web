@@ -1,7 +1,7 @@
 export default {
   'app.key.menu': '應用密鑰',
   'app.key.menu.detail': '應用密鑰詳情',
-  'app.key.placeholder.group': '綁定分組權限後, 密鑰權限將以此分組的為準',
+  'app.key.placeholder.group': '請綁定分組, 可多選, 密鑰權限將以這些分組為準, 請求失敗時按分組選擇順序進行重試',
   'app.key.label.n': '數量',
   'app.key.placeholder.n': '請輸入數量',
   'app.key.placeholder.key.models': '此密鑰可使用的模型, 為空則使用應用所選的模型',

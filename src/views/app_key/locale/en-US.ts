@@ -1,7 +1,7 @@
 export default {
   'app.key.menu': 'Application Keys',
   'app.key.menu.detail': 'Application Key Details',
-  'app.key.placeholder.group': 'After binding group permissions, the key permissions will default to this group\'s settings.',
+  'app.key.placeholder.group': 'Please bind groups. Multiple allowed. Key permissions follow these groups. If a request fails, it retries in the order the groups were selected',
   'app.key.label.n': 'Quantity',
   'app.key.placeholder.n': 'Please enter the quantity',
   'app.key.placeholder.key.models': 'Models available for this key. Leave empty to use the models selected for the application.',

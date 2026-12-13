@@ -135,40 +135,37 @@
           <a-skeleton-line :rows="1" />
         </a-skeleton>
         <span v-else>
-          <span v-if="currentData.group_name">
-            {{ currentData.group_name }}
-            <span
-              v-if="
-                currentData.group_time_rules &&
-                currentData.group_time_rules.length === 1
-              "
+          <template v-if="currentData.group_infos?.length">
+            <div
+              v-for="(info, index) in currentData.group_infos"
+              :key="info.id"
             >
-              {{ formatDiscountText(currentData.group_time_rules[0].discount)
-              }}<a-button
-                v-if="hasModelNames(currentData.group_time_rules)"
-                type="text"
-                size="small"
-                @click="viewTimeRules(currentData.group_time_rules)"
-              >
-                {{ $t('button.view') }}
-              </a-button>
-            </span>
-            <span
-              v-else-if="
-                currentData.group_time_rules &&
-                currentData.group_time_rules.length > 1
-              "
-            >
-              {{ getDiscountRange(currentData.group_time_rules)
-              }}<a-button
-                type="text"
-                size="small"
-                @click="viewTimeRules(currentData.group_time_rules)"
-              >
-                {{ $t('button.view') }}
-              </a-button>
-            </span>
-          </span>
+              <span v-if="currentData.group_infos.length > 1"
+                >{{ index + 1 }}. </span
+              >{{ info.name }}
+              <span v-if="info.time_rules && info.time_rules.length === 1">
+                {{ formatDiscountText(info.time_rules[0].discount)
+                }}<a-button
+                  v-if="hasModelNames(info.time_rules)"
+                  type="text"
+                  size="small"
+                  @click="viewTimeRules(info.time_rules)"
+                >
+                  {{ $t('button.view') }}
+                </a-button>
+              </span>
+              <span v-else-if="info.time_rules && info.time_rules.length > 1">
+                {{ getDiscountRange(info.time_rules)
+                }}<a-button
+                  type="text"
+                  size="small"
+                  @click="viewTimeRules(info.time_rules)"
+                >
+                  {{ $t('button.view') }}
+                </a-button>
+              </span>
+            </div>
+          </template>
           <span v-else>-</span>
         </span>
       </a-descriptions-item>

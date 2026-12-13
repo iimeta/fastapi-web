@@ -1,7 +1,7 @@
 export default {
   'app.key.menu': '应用密钥',
   'app.key.menu.detail': '应用密钥详情',
-  'app.key.placeholder.group': '绑定分组权限后, 密钥权限将以此分组的为准',
+  'app.key.placeholder.group': '请绑定分组, 可多选, 密钥权限将以这些分组为准, 请求失败时按分组选择顺序进行重试',
   'app.key.label.n': '数量',
   'app.key.placeholder.n': '请输入数量',
   'app.key.placeholder.key.models': '此密钥可使用的模型, 为空则使用应用所选的模型',

@@ -59,6 +59,27 @@
                 :placeholder="$t('common.app_name')"
               />
             </a-form-item>
+            <a-form-item field="is_bind_group" :label="$t('common.bind_group')">
+              <a-switch v-model="formData.is_bind_group" />
+            </a-form-item>
+            <a-form-item
+              v-if="formData.is_bind_group"
+              field="groups"
+              :label="$t('common.groups')"
+              :rules="[
+                {
+                  required: true,
+                  type: 'array',
+                  message: $t('app.error.required.group'),
+                },
+              ]"
+            >
+              <GroupSortSelect
+                v-model="formData.groups"
+                :groups="groups"
+                :placeholder="$t('app.placeholder.group')"
+              />
+            </a-form-item>
             <a-form-item field="models" :label="$t('common.models')">
               <model-select
                 v-model="formData.models"
@@ -377,76 +398,6 @@
                 </a-radio>
               </a-radio-group>
             </a-form-item>
-            <a-form-item field="is_bind_group" :label="$t('common.bind_group')">
-              <a-switch v-model="formData.is_bind_group" />
-            </a-form-item>
-            <a-form-item
-              v-if="formData.is_bind_group"
-              field="group"
-              :label="$t('common.groups')"
-              :rules="[
-                {
-                  required: true,
-                  message: $t('app.error.required.group'),
-                },
-              ]"
-            >
-              <a-select
-                v-model="formData.group"
-                :placeholder="$t('app.placeholder.group')"
-                :scrollbar="false"
-                allow-search
-                allow-clear
-              >
-                <template #label>
-                  <div
-                    v-if="selectedGroup"
-                    class="app-form-group-option app-form-group-option--selected"
-                  >
-                    <div class="app-form-group-option--content">
-                      <span class="app-form-group-option--name">
-                        {{ selectedGroup.name }}
-                      </span>
-                    </div>
-                    <span class="app-form-group-option--discount">
-                      <a-tag
-                        v-if="getGroupDiscountText(selectedGroup)"
-                        size="small"
-                        :color="getGroupDiscountColor(selectedGroup)"
-                      >
-                        {{ getGroupDiscountText(selectedGroup) }}
-                      </a-tag>
-                    </span>
-                  </div>
-                </template>
-                <a-option
-                  v-for="item in groups"
-                  :key="item.id"
-                  :value="item.id"
-                  :label="item.name"
-                >
-                  <div class="app-form-group-option">
-                    <div class="app-form-group-option--content">
-                      <span class="app-form-group-option--name">{{
-                        item.name
-                      }}</span>
-                      <span class="app-form-group-option--remark">{{
-                        item.remark
-                      }}</span>
-                    </div>
-                    <span class="app-form-group-option--discount">
-                      <a-tag
-                        v-if="getGroupDiscountText(item)"
-                        size="small"
-                        :color="getGroupDiscountColor(item)"
-                      >
-                        {{ getGroupDiscountText(item) }}
-                      </a-tag>
-                    </span>
-                  </div>
-                </a-option>
-              </a-select>
-            </a-form-item>
             <a-form-item
               field="ip_whitelist"
               :label="$t('common.ip_whitelist')"
@@ -518,7 +469,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref } from 'vue';
+  import { ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import useLoading from '@/hooks/loading';
   import { useRouter } from 'vue-router';
@@ -528,6 +479,7 @@
   import { submitAppCreate, AppCreate } from '@/api/app';
   import ModelSelect from '@/components/model-select/index.vue';
   import { queryGroupList, GroupList } from '@/api/group';
+  import GroupSortSelect from '@/components/group-sort-select/index.vue';
   import { useUserStore, useAppStore } from '@/store';
   import Quota from '@/views/common/quota.vue';
 
@@ -541,45 +493,6 @@
   };
 
   const groups = ref<GroupList[]>([]);
-  const selectedGroup = computed(() =>
-    groups.value.find((item) => item.id === formData.value.group)
-  );
-
-  const getDiscountRange = (rules: any[]) => {
-    const discounts = rules.map((r: any) => r.discount);
-    const min = Math.min(...discounts);
-    const max = Math.max(...discounts);
-    return `${formatDiscountText(min)}~${formatDiscountText(max)}`;
-  };
-
-  const formatDiscountText = (discount: number) =>
-    `${Number((discount / 100).toFixed(10))}x`;
-
-  const getGroupDiscountText = (group: GroupList) => {
-    if (!group.time_rules?.length) {
-      return '';
-    }
-    if (group.time_rules.length === 1) {
-      return formatDiscountText(group.time_rules[0].discount);
-    }
-    return getDiscountRange(group.time_rules);
-  };
-
-  // 按分组最大倍率决定标签颜色: <=1 绿, >1且<=4 蓝, >4 紫
-  const getGroupDiscountColor = (group: GroupList) => {
-    if (!group.time_rules?.length) {
-      return 'gray';
-    }
-    const maxDiscount = Math.max(...group.time_rules.map((r) => r.discount));
-    const maxRate = maxDiscount / 100;
-    if (maxRate <= 1) {
-      return 'green';
-    }
-    if (maxRate <= 4) {
-      return 'arcoblue';
-    }
-    return 'purple';
-  };
 
   const getGroupList = async () => {
     try {
@@ -604,8 +517,9 @@
     cycle_period: ref(),
     period_unit: 'day',
     reset_mode: 'natural',
-    is_bind_group: false,
+    is_bind_group: true,
     group: '',
+    groups: [],
     ip_whitelist: '',
     ip_blacklist: '',
     is_create_key: true,
