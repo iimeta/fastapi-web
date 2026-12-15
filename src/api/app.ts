@@ -6,6 +6,8 @@ export interface BindGroup {
   id: string;
   name: string;
   time_rules: TimeRule[];
+  status?: number; // 状态[1:正常, 2:禁用]
+  expires_at?: string; // 过期时间
 }
 
 export interface AppCreate {

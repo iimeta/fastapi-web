@@ -205,6 +205,8 @@ export interface GroupList {
   time_rules: TimeRule[];
   name: string;
   remark: string;
+  status?: number; // 状态[1:正常, 2:禁用]
+  expires_at?: string; // 过期时间
 }
 
 export interface GroupListRes {

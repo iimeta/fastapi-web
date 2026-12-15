@@ -357,7 +357,11 @@
         </template>
         <template #group_name="{ record }">
           <template v-if="record.group_infos?.length">
-            <div v-for="(info, index) in record.group_infos" :key="info.id">
+            <div
+              v-for="(info, index) in record.group_infos"
+              :key="info.id"
+              :style="getBindGroupStateStyle(info)"
+            >
               <span v-if="record.group_infos.length > 1">{{ index + 1 }}. </span
               >{{ info.name }}
               <span v-if="info.time_rules && info.time_rules.length === 1">
@@ -1530,7 +1534,7 @@
   import ModelSelect from '@/components/model-select/index.vue';
   import { queryGroupList, GroupList } from '@/api/group';
   import GroupSortSelect from '@/components/group-sort-select/index.vue';
-  import { toBindGroups } from '@/utils/bind-group';
+  import { toBindGroups, getBindGroupStateStyle } from '@/utils/bind-group';
   import type { TimeRule } from '@/api/common';
   import { useClipboard } from '@vueuse/core';
   import Models from '@/views/common/models.vue';

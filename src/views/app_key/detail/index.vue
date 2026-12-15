@@ -196,6 +196,7 @@
             <div
               v-for="(info, index) in currentData.group_infos"
               :key="info.id"
+              :style="getBindGroupStateStyle(info)"
             >
               <span v-if="currentData.group_infos.length > 1"
                 >{{ index + 1 }}. </span
@@ -332,6 +333,7 @@
     AppKeyDetail,
   } from '@/api/app_key';
   import Quota from '@/views/common/quota.vue';
+  import { getBindGroupStateStyle } from '@/utils/bind-group';
 
   const { t } = useI18n();
   const { loading, setLoading } = useLoading(true);

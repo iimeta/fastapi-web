@@ -15,21 +15,35 @@
         :value="item.id"
         :label="item.name"
       >
-        <div class="group-sort-select__option">
+        <div
+          class="group-sort-select__option"
+          :class="{
+            'group-sort-select__option--inactive': getGroupState(item),
+          }"
+        >
           <div class="group-sort-select__option-content">
             <span class="group-sort-select__option-name">{{ item.name }}</span>
             <span v-if="item.remark" class="group-sort-select__option-remark">{{
               item.remark
             }}</span>
           </div>
-          <a-tag
-            v-if="getGroupDiscountText(item)"
-            class="group-sort-select__option-discount"
-            size="small"
-            :color="getGroupDiscountColor(item)"
-          >
-            {{ getGroupDiscountText(item) }}
-          </a-tag>
+          <div class="group-sort-select__option-tags">
+            <a-tag
+              v-if="getGroupState(item)"
+              size="small"
+              :color="getGroupStateColor(getGroupState(item))"
+            >
+              {{ $t(`dict.status.${getGroupState(item)}`) }}
+            </a-tag>
+            <a-tag
+              v-if="getGroupDiscountText(item)"
+              class="group-sort-select__option-discount"
+              size="small"
+              :color="getGroupDiscountColor(item)"
+            >
+              {{ getGroupDiscountText(item) }}
+            </a-tag>
+          </div>
         </div>
       </a-option>
     </a-select>
@@ -42,6 +56,9 @@
         v-for="(item, index) in selectedItems"
         :key="item.id"
         class="group-sort-select__item"
+        :class="{
+          'group-sort-select__item--inactive': getGroupState(item.group),
+        }"
       >
         <icon-drag-dot-vertical class="group-sort-select__handle" />
         <span class="group-sort-select__index">{{ index + 1 }}</span>
@@ -58,7 +75,15 @@
           </span>
         </div>
         <a-tag
+          v-if="getGroupState(item.group)"
+          size="small"
+          :color="getGroupStateColor(getGroupState(item.group))"
+        >
+          {{ $t(`dict.status.${getGroupState(item.group)}`) }}
+        </a-tag>
+        <a-tag
           v-if="item.group && getGroupDiscountText(item.group)"
+          class="group-sort-select__discount"
           size="small"
           :color="getGroupDiscountColor(item.group)"
         >
@@ -79,6 +104,7 @@
 <script lang="ts" setup>
   import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
   import Sortable from 'sortablejs';
+  import dayjs from 'dayjs';
   import type { GroupList } from '@/api/group';
 
   interface Props {
@@ -126,6 +152,23 @@
   const handleRemove = (id: string) => {
     update((props.modelValue || []).filter((item) => item !== id));
   };
+
+  // 分组不可用状态(对应 dict.status): 2 禁用, 3 过期, 0 正常; 网关请求时会跳过不可用的分组
+  const getGroupState = (group?: GroupList) => {
+    if (!group) {
+      return 0;
+    }
+    if (group.status === 2) {
+      return 2;
+    }
+    if (group.expires_at && dayjs(group.expires_at).isBefore(dayjs())) {
+      return 3;
+    }
+    return 0;
+  };
+
+  // 状态标签颜色: 禁用红色, 过期灰色
+  const getGroupStateColor = (state: number) => (state === 2 ? 'red' : 'gray');
 
   const formatDiscountText = (discount: number) =>
     `${Number((discount / 100).toFixed(10))}x`;
@@ -254,10 +297,30 @@
     text-overflow: ellipsis;
   }
 
-  .group-sort-select__option-discount {
+  .group-sort-select__option-tags {
+    display: flex;
     flex-shrink: 0;
+    gap: 4px;
+    align-items: center;
     margin-left: auto;
     padding-left: 8px;
+  }
+
+  // 禁用/过期的分组置灰, 网关请求时会跳过
+  .group-sort-select__option--inactive,
+  .group-sort-select__item--inactive {
+    .group-sort-select__option-name,
+    .group-sort-select__option-remark,
+    .group-sort-select__name,
+    .group-sort-select__remark,
+    .group-sort-select__index {
+      color: var(--color-text-4);
+    }
+
+    .group-sort-select__option-discount,
+    .group-sort-select__discount {
+      opacity: 0.5;
+    }
   }
 
   .group-sort-select__list {
