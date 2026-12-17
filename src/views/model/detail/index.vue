@@ -184,6 +184,14 @@
           {{ currentData.res_header_passthrough_list?.join(', ') || '-' }}
         </span>
       </a-descriptions-item>
+      <a-descriptions-item :label="$t('model.label.disable_reasoning')">
+        <a-skeleton v-if="loading" :animation="true">
+          <a-skeleton-line :rows="1" />
+        </a-skeleton>
+        <span v-else>
+          {{ $t(`dict.enable.${currentData.is_disable_reasoning || false}`) }}
+        </span>
+      </a-descriptions-item>
       <a-descriptions-item :label="$t('common.group')" :span="2">
         <a-skeleton v-if="loading" :animation="true">
           <a-skeleton-line :rows="1" />

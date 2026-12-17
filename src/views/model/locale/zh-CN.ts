@@ -16,6 +16,7 @@ export default {
   'model.label.currency_symbol': '货币符号',
   'model.placeholder.currency_symbol': '请输入或选择货币符号, 不填则使用站点配置',
   'model.label.data_passthrough': '数据透传',
+  'model.label.disable_reasoning': '关闭推理',
   'model.label.req_passthrough': '请求透传',
   'model.label.res_passthrough': '响应透传',
   'model.label.req_header_passthrough_mode': '透传模式',

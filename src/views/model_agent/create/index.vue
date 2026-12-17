@@ -694,6 +694,12 @@
                 allow-clear
               />
             </a-form-item>
+            <a-form-item
+              field="is_disable_reasoning"
+              :label="$t('model.agent.label.disable_reasoning')"
+            >
+              <a-switch v-model="formData.is_disable_reasoning" />
+            </a-form-item>
             <a-space>
               <div class="submit-btn">
                 <a-button
@@ -856,6 +862,7 @@
     res_passthrough_params: ['res_header', 'res_data'],
     res_header_passthrough_mode: '1',
     res_header_passthrough_list: [],
+    is_disable_reasoning: false,
   });
 
   const submitForm = async () => {

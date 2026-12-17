@@ -50,6 +50,7 @@ export default {
   'model.agent.label.is_never_disable_key': 'Keys Never Disable',
   'model.agent.label.delete_keys': 'Also delete keys',
   'model.agent.label.data_passthrough': 'Data Passthrough',
+  'model.agent.label.disable_reasoning': 'Disable Reasoning',
   'model.agent.label.req_passthrough': 'Request Passthrough',
   'model.agent.label.res_passthrough': 'Response Passthrough',
   'model.agent.label.req_header_passthrough_mode': 'Passthrough Mode',

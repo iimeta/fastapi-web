@@ -57,6 +57,7 @@ export interface ModelAgentAdvanced {
   key: string;
   is_never_disable_key: boolean;
   is_enable_data_passthrough: boolean;
+  is_disable_reasoning: boolean;
   req_passthrough_params: string[];
   req_header_passthrough_mode: string;
   req_header_passthrough_list: string[];
@@ -189,6 +190,7 @@ export interface ModelAgentDetail {
   is_auto_disabled: boolean;
   auto_disabled_reason: string;
   is_enable_data_passthrough: boolean;
+  is_disable_reasoning: boolean;
   req_passthrough_params: string[];
   req_header_passthrough_mode: number;
   req_header_passthrough_list: string[];

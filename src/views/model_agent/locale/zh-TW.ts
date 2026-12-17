@@ -50,6 +50,7 @@ export default {
   'model.agent.label.is_never_disable_key': '密鑰永不禁用',
   'model.agent.label.delete_keys': '同時刪除密鑰',
   'model.agent.label.data_passthrough': '數據透傳',
+  'model.agent.label.disable_reasoning': '關閉推理',
   'model.agent.label.req_passthrough': '請求透傳',
   'model.agent.label.res_passthrough': '響應透傳',
   'model.agent.label.req_header_passthrough_mode': '透傳模式',

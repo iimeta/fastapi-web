@@ -16,6 +16,7 @@ export default {
   'model.label.currency_symbol': 'Currency Symbol',
   'model.placeholder.currency_symbol': 'Enter or select currency symbol. Uses site config if empty',
   'model.label.data_passthrough': 'Data Passthrough',
+  'model.label.disable_reasoning': 'Disable Reasoning',
   'model.label.req_passthrough': 'Request Passthrough',
   'model.label.res_passthrough': 'Response Passthrough',
   'model.label.req_header_passthrough_mode': 'Passthrough Mode',

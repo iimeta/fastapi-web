@@ -59,6 +59,7 @@ export interface Model {
   res_passthrough_params: string[];
   res_header_passthrough_mode: string;
   res_header_passthrough_list: string[];
+  is_disable_reasoning: boolean;
   is_public: boolean;
   groups: string[];
   endpoints: string[];
@@ -97,6 +98,7 @@ export interface ModelPage {
   res_passthrough_params: string[];
   res_header_passthrough_mode: number;
   res_header_passthrough_list: string[];
+  is_disable_reasoning: boolean;
   is_public: boolean;
   status: number;
   remark: string;
@@ -135,6 +137,7 @@ export interface ModelList {
   res_passthrough_params: string[];
   res_header_passthrough_mode: number;
   res_header_passthrough_list: string[];
+  is_disable_reasoning: boolean;
   is_public: boolean;
   status: number;
   remark: string;
@@ -188,6 +191,7 @@ export interface ModelDetail {
   res_passthrough_params: string[];
   res_header_passthrough_mode: number;
   res_header_passthrough_list: string[];
+  is_disable_reasoning: boolean;
   is_public: boolean;
   endpoints: string[];
   is_enable_preset_config: boolean;

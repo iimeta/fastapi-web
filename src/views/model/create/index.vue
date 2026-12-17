@@ -490,6 +490,12 @@
               />
             </a-form-item>
             <a-form-item
+              field="is_disable_reasoning"
+              :label="$t('model.label.disable_reasoning')"
+            >
+              <a-switch v-model="formData.is_disable_reasoning" />
+            </a-form-item>
+            <a-form-item
               field="model_forward"
               :label="$t('model.label.model_forward')"
             >
@@ -1009,6 +1015,7 @@
     res_passthrough_params: ['res_header', 'res_data'],
     res_header_passthrough_mode: '1',
     res_header_passthrough_list: [],
+    is_disable_reasoning: false,
     is_public: true,
     groups: [],
     endpoints: [],

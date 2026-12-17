@@ -369,6 +369,14 @@
           {{ currentData.res_header_passthrough_list?.join(', ') || '-' }}
         </span>
       </a-descriptions-item>
+      <a-descriptions-item :label="$t('model.agent.label.disable_reasoning')">
+        <a-skeleton v-if="loading" :animation="true">
+          <a-skeleton-line :rows="1" />
+        </a-skeleton>
+        <span v-else>
+          {{ $t(`dict.enable.${currentData.is_disable_reasoning || false}`) }}
+        </span>
+      </a-descriptions-item>
       <a-descriptions-item
         :label="$t('model.agent.detail.abnormal_models')"
         :span="2"
