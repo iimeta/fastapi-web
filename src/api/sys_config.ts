@@ -156,6 +156,10 @@ export interface IpBlacklist {
   ips: string[];
 }
 
+export interface TrustedProxy {
+  ips: string[];
+}
+
 export interface AutoDisabledError {
   open: boolean;
   errors: string[];
@@ -411,6 +415,7 @@ export interface SysConfigDetail {
   admin_login: AdminLogin;
   two_factor: TwoFactor;
   ip_blacklist: IpBlacklist;
+  trusted_proxy: TrustedProxy;
   user_shield_error: UserShieldError;
   reseller_login_register: ResellerLoginRegister;
   reseller_shield_error: ResellerShieldError;
@@ -463,6 +468,7 @@ export interface SysConfigUpdate {
   admin_login: AdminLogin;
   two_factor: TwoFactor;
   ip_blacklist: IpBlacklist;
+  trusted_proxy: TrustedProxy;
   auto_disabled_error: AutoDisabledError;
   auto_enable_error: AutoEnableError;
   auto_retry_error: AutoRetryError;

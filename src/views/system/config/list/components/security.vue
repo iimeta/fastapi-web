@@ -145,6 +145,20 @@
             {{ $t('sys.config.tip.ip_blacklist') }}
           </template>
         </a-form-item>
+        <a-form-item
+          v-if="configFormData.action === 'trusted_proxy'"
+          field="trusted_proxy"
+          :label="$t('sys.config.label.trusted_proxy')"
+        >
+          <a-textarea
+            v-model="trustedProxy"
+            :placeholder="$t('sys.config.placeholder.trusted_proxy')"
+            :auto-size="{ minRows: 10, maxRows: 10 }"
+          />
+          <template #extra>
+            {{ $t('sys.config.tip.trusted_proxy') }}
+          </template>
+        </a-form-item>
       </a-form>
     </a-modal>
   </div>
@@ -185,15 +199,21 @@
   const configFormData = ref<SysConfigUpdate>({
     two_factor: {},
     ip_blacklist: {},
+    trusted_proxy: {},
   } as SysConfigUpdate);
 
-  // IP黑名单在表单中按一行一个编辑, 提交时再转换为数组
+  // IP黑名单、可信代理在表单中按一行一个编辑, 提交时再转换为数组
   const ipBlacklist = ref('');
+  const trustedProxy = ref('');
 
   const configHandle = async (sysConfigItem: SysConfigItem) => {
     if (sysConfigItem.action === 'ip_blacklist') {
       ipBlacklist.value =
         configFormData.value.ip_blacklist.ips?.join('\n') || '';
+    }
+    if (sysConfigItem.action === 'trusted_proxy') {
+      trustedProxy.value =
+        configFormData.value.trusted_proxy?.ips?.join('\n') || '';
     }
     configTitle.value = t(`sys.config.item.title.${sysConfigItem.action}`);
     configFormData.value.action = sysConfigItem.action;
@@ -229,6 +249,11 @@
       if (configFormData.value.action === 'ip_blacklist') {
         configFormData.value.ip_blacklist = {
           ips: ipBlacklist.value.split('\n'),
+        };
+      }
+      if (configFormData.value.action === 'trusted_proxy') {
+        configFormData.value.trusted_proxy = {
+          ips: trustedProxy.value.split('\n'),
         };
       }
       await submitSysConfigUpdate(configFormData.value);
@@ -281,6 +306,7 @@
       if (!data) return;
       configFormData.value.two_factor = data.two_factor;
       configFormData.value.ip_blacklist = data.ip_blacklist;
+      configFormData.value.trusted_proxy = data.trusted_proxy;
       sysConfigItems.value = [
         {
           action: 'two_factor',
@@ -294,6 +320,13 @@
           action: 'ip_blacklist',
           title: t('sys.config.item.title.ip_blacklist'),
           desc: t('sys.config.item.desc.ip_blacklist'),
+          config: true,
+          reset: true,
+        },
+        {
+          action: 'trusted_proxy',
+          title: t('sys.config.item.title.trusted_proxy'),
+          desc: t('sys.config.item.desc.trusted_proxy'),
           config: true,
           reset: true,
         },
