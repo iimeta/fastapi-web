@@ -114,6 +114,7 @@ export default {
   'log.columns.spend.image.generation.n': '张数',
   'log.columns.spend.video_generation.mode': '模式',
   'log.columns.spend.video_generation.seconds': '秒数',
+  'log.columns.spend.video_generation.is_estimated': '估算',
   'log.columns.spend.once_ratio': '价格',
   'log.columns.spend.model_time_rule': '模型倍率',
   'log.columns.spend.group_time_rule': '分组倍率',

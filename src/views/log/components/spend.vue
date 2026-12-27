@@ -723,14 +723,38 @@
       <template v-else>
         {{ record.pricing.width }} × {{ record.pricing.height }}
       </template>
+      <template v-for="item in getVideoConditions(record.pricing)" :key="item">
+        <br />
+        {{ item }}
+      </template>
     </template>
     <template #seconds="{ record }">
-      {{ record.seconds || '-' }}
+      <template v-if="record.input_seconds">
+        {{ $t('model.label.video_generation.input') }}
+        {{ record.input_seconds }}
+        <br />
+        {{ $t('model.label.video_generation.output') }}
+      </template>
+      {{ record.output_seconds || record.seconds || '-' }}
+      <template v-if="record.is_estimated">
+        <br />
+        {{ $t('log.columns.spend.video_generation.is_estimated') }}
+      </template>
     </template>
     <template #input_tokens="{ record }">
       {{ record.input_tokens || '-' }}
     </template>
     <template #once_ratio="{ record }">
+      <template v-if="record.pricing.input_ratio">
+        {{ $t('model.label.video_generation.input') }}
+        <Quota
+          :currency-symbol="props.modelValue.currency_symbol"
+          :model-value="record.pricing.input_ratio"
+        />
+        / {{ $t('unit.second') }}
+        <br />
+        {{ $t('model.label.video_generation.output') }}
+      </template>
       <Quota
         :currency-symbol="props.modelValue.currency_symbol"
         :model-value="record.pricing.once_ratio"
@@ -841,6 +865,7 @@
 <script lang="ts" setup>
   import { computed, ref, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import useVideoPricing from '@/hooks/video-pricing';
   import { parseQuota, formatImageGenerationSize } from '@/utils/common';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import {
@@ -862,6 +887,7 @@
   import Quota from '@/views/common/quota.vue';
 
   const { t } = useI18n();
+  const { getVideoConditions } = useVideoPricing();
 
   const props = defineProps<{
     modelValue: Spend;

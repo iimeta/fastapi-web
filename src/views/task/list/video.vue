@@ -681,6 +681,10 @@
       label: t('task.dict.status.expired'),
       value: 'expired',
     },
+    {
+      label: t('task.dict.status.cancelled'),
+      value: 'cancelled',
+    },
   ]);
 
   if (userRole === 'admin') {

@@ -289,6 +289,7 @@ export interface VideoTask {
   storage_base_url: string;
   storage_expires_at: number;
   storage_expired_delete: boolean;
+  is_show_upstream_cost: boolean;
 }
 
 export interface FileTask {

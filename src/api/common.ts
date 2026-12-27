@@ -86,6 +86,12 @@ export interface VideoGenerationPricing {
   resolution?: any;
   once_ratio: any;
   is_default: string;
+  video_input?: string;
+  dynamic_range?: string;
+  audio?: string;
+  served_model?: string;
+  input_ratio?: any;
+  is_exact_seconds?: boolean;
 }
 
 export interface SearchPricing {
@@ -179,6 +185,9 @@ export interface VideoSpend {
 export interface VideoGenerationSpend {
   pricing: VideoGenerationPricing;
   seconds: number;
+  input_seconds?: number;
+  output_seconds?: number;
+  is_estimated?: boolean;
   spend_tokens: number;
 }
 
