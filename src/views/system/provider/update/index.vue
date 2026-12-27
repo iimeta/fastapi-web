@@ -209,6 +209,10 @@
       value: t('provider.dict.name.GCPGemini'),
     },
     {
+      label: t('provider.dict.name.ElevenLabs'),
+      value: t('provider.dict.name.ElevenLabs'),
+    },
+    {
       label: t('provider.dict.name.FastAPI'),
       value: t('provider.dict.name.FastAPI'),
     },
@@ -286,6 +290,10 @@
     {
       label: t('provider.dict.code.GCPGemini'),
       value: t('provider.dict.code.GCPGemini'),
+    },
+    {
+      label: t('provider.dict.code.ElevenLabs'),
+      value: t('provider.dict.code.ElevenLabs'),
     },
     {
       label: t('provider.dict.code.FastAPI'),

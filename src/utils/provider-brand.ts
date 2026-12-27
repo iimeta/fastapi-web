@@ -410,6 +410,7 @@ const providerAssets: ProviderAsset[] = [
     color: '#ef4444',
   },
   { aliases: ['x', 'xai', 'grok'], color: '#111111', logo: xLogo },
+  { aliases: ['elevenlabs'], color: '#111111' },
   {
     aliases: ['moonshot', 'kimi', '月之暗面'],
     color: '#4f46e5',
@@ -571,6 +572,7 @@ const providerCompanyAssets: ProviderAsset[] = [
     color: '#ef4444',
   },
   { aliases: ['x', 'xai', 'grok'], color: '#111111', logo: xLogo },
+  { aliases: ['elevenlabs'], color: '#111111' },
   {
     aliases: ['moonshot', 'kimi', '月之暗面'],
     color: '#4f46e5',

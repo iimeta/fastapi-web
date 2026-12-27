@@ -311,7 +311,7 @@
     </template>
     <template #output_tokens="{ record }">
       {{
-        modelType === 6
+        modelType === 5 || modelType === 6
           ? record.output_tokens / 1000000 || '0'
           : record.output_tokens || '0'
       }}
@@ -1100,7 +1100,7 @@
         },
         {
           title: t(
-            props.modelType === 6
+            props.modelType === 5 || props.modelType === 6
               ? 'log.columns.spend.audio.output_tokens'
               : 'log.columns.spend.output_tokens'
           ),

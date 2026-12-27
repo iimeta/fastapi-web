@@ -35,6 +35,7 @@ export default {
   'provider.dict.name.AWSClaude': 'AWS Claude',
   'provider.dict.name.GCPClaude': 'GCP Claude',
   'provider.dict.name.GCPGemini': 'GCP Gemini',
+  'provider.dict.name.ElevenLabs': 'ElevenLabs',
   'provider.dict.name.FastAPI': 'Zhiyuan Fast API',
   'provider.dict.code.OpenAI': 'OpenAI',
   'provider.dict.code.Anthropic': 'Anthropic',
@@ -54,5 +55,6 @@ export default {
   'provider.dict.code.AWSClaude': 'AWSClaude',
   'provider.dict.code.GCPClaude': 'GCPClaude',
   'provider.dict.code.GCPGemini': 'GCPGemini',
+  'provider.dict.code.ElevenLabs': 'ElevenLabs',
   'provider.dict.code.FastAPI': 'FastAPI',
 };

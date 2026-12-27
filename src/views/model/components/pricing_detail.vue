@@ -149,6 +149,22 @@
         / M
       </template>
     </a-table>
+    <a-space
+      v-if="
+        pricing.billing_items.includes('audio') && pricing.audio?.addons?.length
+      "
+      wrap
+      class="pricing-detail-table-spacing"
+    >
+      <a-tag v-for="addon in pricing.audio.addons" :key="addon.name">
+        {{ $t('model.label.audio.addons') }} {{ addon.name }}:
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="addon.ratio"
+        />
+        / min
+      </a-tag>
+    </a-space>
 
     <!-- 音频缓存 -->
     <a-table
