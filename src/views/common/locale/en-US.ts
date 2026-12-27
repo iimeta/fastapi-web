@@ -289,6 +289,7 @@ export default {
   'dict.provider.MiniMax': 'MiniMax',
   'dict.provider.Kling': 'Kling',
   'dict.provider.X': 'xAI',
+  'dict.provider.Sand': 'Sand.ai',
   'dict.provider.AWSClaude': 'AWSClaude',
   'dict.provider.GCPClaude': 'GCPClaude',
   'dict.provider.GCPGemini': 'GCPGemini',

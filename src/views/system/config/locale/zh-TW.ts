@@ -317,6 +317,9 @@ export default {
   'sys.config.placeholder.video_task.storage_expires_at': '資源檔案的過期時間, 為空默認使用任務的過期時間',
   'sys.config.label.video_task.storage_expired_delete': '過期刪除',
   'sys.config.label.video_task.is_show_upstream_cost': '返回上游成本欄位',
+  'sys.config.label.video_task.sand_rate_limit': 'Sand.ai 呼叫上限',
+  'sys.config.placeholder.video_task.sand_rate_limit':
+    '請輸入單個渠道每60秒的上游呼叫次數上限, 建立和查詢分別計數, 0表示官方預設值20',
   'sys.config.placeholder.file_task.lock_minutes': '請輸入單次檔案任務超時時間',
   'sys.config.label.file_task.is_enable_storage': '啟用儲存',
   'sys.config.label.file_task.storage_dir': '儲存目錄',

@@ -193,6 +193,10 @@
       value: t('provider.dict.name.VolcEngine'),
     },
     {
+      label: t('provider.dict.name.Sand'),
+      value: t('provider.dict.name.Sand'),
+    },
+    {
       label: t('provider.dict.name.AWSClaude'),
       value: t('provider.dict.name.AWSClaude'),
     },
@@ -274,6 +278,10 @@
     {
       label: t('provider.dict.code.Doubao'),
       value: t('provider.dict.code.Doubao'),
+    },
+    {
+      label: t('provider.dict.code.Sand'),
+      value: t('provider.dict.code.Sand'),
     },
     {
       label: t('provider.dict.code.AWSClaude'),
