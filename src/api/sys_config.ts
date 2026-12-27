@@ -49,6 +49,8 @@ export interface Base {
   short_timeout: number;
   long_timeout: number;
   allow_request_abort: boolean;
+  is_check_stream_end: boolean;
+  stream_failed_billing_rule: number;
 }
 
 export interface ApiItem {

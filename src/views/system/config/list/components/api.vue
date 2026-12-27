@@ -227,6 +227,31 @@
           <a-switch v-model="configFormData.base.allow_request_abort" />
         </a-form-item>
         <a-form-item
+          v-if="configFormData.action === 'base'"
+          field="base.is_check_stream_end"
+          :label="$t('sys.config.label.base.is_check_stream_end')"
+          :extra="$t('sys.config.extra.base.is_check_stream_end')"
+        >
+          <a-switch v-model="configFormData.base.is_check_stream_end" />
+        </a-form-item>
+        <a-form-item
+          v-if="configFormData.action === 'base'"
+          field="base.stream_failed_billing_rule"
+          :label="$t('sys.config.label.base.stream_failed_billing_rule')"
+          :extra="$t('sys.config.extra.base.stream_failed_billing_rule')"
+        >
+          <a-select
+            :model-value="configFormData.base.stream_failed_billing_rule || 1"
+            @change="
+              configFormData.base.stream_failed_billing_rule = Number($event)
+            "
+          >
+            <a-option v-for="rule in 3" :key="rule" :value="rule">
+              {{ $t(`sys.config.dict.stream_failed_billing_rule.${rule}`) }}
+            </a-option>
+          </a-select>
+        </a-form-item>
+        <a-form-item
           v-if="configFormData.action === 'log'"
           field="log.text_records"
           :label="$t('sys.config.label.log.text_records')"
