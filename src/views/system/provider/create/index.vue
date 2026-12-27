@@ -173,6 +173,10 @@
       value: t('provider.dict.name.MiniMax'),
     },
     {
+      label: t('provider.dict.name.Kling'),
+      value: t('provider.dict.name.Kling'),
+    },
+    {
       label: t('provider.dict.name.X'),
       value: t('provider.dict.name.X'),
     },
@@ -246,6 +250,10 @@
     {
       label: t('provider.dict.code.MiniMax'),
       value: t('provider.dict.code.MiniMax'),
+    },
+    {
+      label: t('provider.dict.code.Kling'),
+      value: t('provider.dict.code.Kling'),
     },
     {
       label: t('provider.dict.code.X'),
