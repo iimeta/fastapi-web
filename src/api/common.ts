@@ -219,6 +219,7 @@ export interface Spend {
   group_name: string;
   model_time_rule?: TimeRule;
   group_time_rule?: TimeRule;
+  is_usage_estimated?: boolean;
   total_spend_tokens: number;
 }
 
@@ -237,6 +238,8 @@ export const ENDPOINTS = [
   { value: '/v1/embeddings', label: '/v1/embeddings' },
   { value: '/v1/moderations', label: '/v1/moderations' },
   { value: '/v1/realtime', label: '/v1/realtime' },
+  // TypeSafe
+  { value: '/typesafe/v1/systemone', label: '/typesafe/v1/systemone' },
   // Google (value = action)
   { value: 'generateContent', label: 'generateContent' },
   { value: 'streamGenerateContent', label: 'streamGenerateContent' },

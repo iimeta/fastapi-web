@@ -23,6 +23,7 @@ export default {
   'log.detail.model_discount': '模型倍率',
   'log.detail.group_name': '分组名称',
   'log.detail.group_discount': '分组倍率',
+  'log.detail.usage_estimated': '用量为估算',
   'log.detail.stream': '流式',
   'log.detail.model_agent_name': '代理名称',
   'log.detail.prompt': '提问',

@@ -23,6 +23,7 @@ export default {
   'log.detail.model_discount': 'Model Multiplier',
   'log.detail.group_name': 'Group Name',
   'log.detail.group_discount': 'Group Multiplier',
+  'log.detail.usage_estimated': 'Estimated usage',
   'log.detail.stream': 'Stream',
   'log.detail.model_agent_name': 'Agent Name',
   'log.detail.prompt': 'Prompt',

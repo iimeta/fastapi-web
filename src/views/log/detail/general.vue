@@ -198,6 +198,13 @@
           />
           <span v-else> - </span>
         </span>
+        <a-tag
+          v-if="!loading && currentData.spend?.is_usage_estimated"
+          color="orange"
+          style="margin-left: 8px"
+        >
+          {{ $t('log.detail.usage_estimated') }}
+        </a-tag>
       </a-descriptions-item>
       <a-descriptions-item :label="$t('log.detail.conn_time')">
         <a-skeleton v-if="loading" :animation="true">
@@ -607,6 +614,13 @@
           />
           <span v-else> - </span>
         </span>
+        <a-tag
+          v-if="!loading && currentData.spend?.is_usage_estimated"
+          color="orange"
+          style="margin-left: 8px"
+        >
+          {{ $t('log.detail.usage_estimated') }}
+        </a-tag>
       </a-descriptions-item>
       <a-descriptions-item :label="$t('log.detail.conn_time')">
         <a-skeleton v-if="loading" :animation="true">
