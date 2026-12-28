@@ -316,6 +316,12 @@
       if (r.write_1h_ratio) {
         lines.push(`1h ${wl} ${fmt(r.write_1h_ratio)} / M`);
       }
+      if (r.write_30m_ratio) {
+        lines.push(`30m ${wl} ${fmt(r.write_30m_ratio)} / M`);
+      }
+      if (r.write_12h_ratio) {
+        lines.push(`12h ${wl} ${fmt(r.write_12h_ratio)} / M`);
+      }
       arr.push({
         key: 'text_cache',
         label: t('dict.billing_items.text_cache'),
@@ -347,6 +353,12 @@
       }
       if (r.write_1h_ratio) {
         lines.push(`1h ${wl} ${fmt(r.write_1h_ratio)} / M`);
+      }
+      if (r.write_30m_ratio) {
+        lines.push(`30m ${wl} ${fmt(r.write_30m_ratio)} / M`);
+      }
+      if (r.write_12h_ratio) {
+        lines.push(`12h ${wl} ${fmt(r.write_12h_ratio)} / M`);
       }
       arr.push({
         key: 'tiered_cache',
