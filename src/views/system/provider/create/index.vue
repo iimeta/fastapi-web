@@ -173,6 +173,10 @@
       value: t('provider.dict.name.MiniMax'),
     },
     {
+      label: t('provider.dict.name.TypeSafe'),
+      value: t('provider.dict.name.TypeSafe'),
+    },
+    {
       label: t('provider.dict.name.Kling'),
       value: t('provider.dict.name.Kling'),
     },
@@ -258,6 +262,10 @@
     {
       label: t('provider.dict.code.MiniMax'),
       value: t('provider.dict.code.MiniMax'),
+    },
+    {
+      label: t('provider.dict.code.TypeSafe'),
+      value: t('provider.dict.code.TypeSafe'),
     },
     {
       label: t('provider.dict.code.Kling'),

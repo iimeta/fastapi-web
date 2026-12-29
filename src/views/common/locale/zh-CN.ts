@@ -287,6 +287,7 @@ export default {
   'dict.provider.VolcEngine': '火山引擎',
   'dict.provider.Bailian': '阿里百炼',
   'dict.provider.MiniMax': 'MiniMax',
+  'dict.provider.TypeSafe': 'TypeSafe',
   'dict.provider.Kling': '可灵',
   'dict.provider.X': 'xAI',
   'dict.provider.Sand': 'Sand.ai',

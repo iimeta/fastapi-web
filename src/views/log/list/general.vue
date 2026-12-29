@@ -1067,6 +1067,10 @@
       label: 'edits',
       value: 'edits',
     },
+    {
+      label: 'systemone',
+      value: 'systemone',
+    },
   ]);
 
   const statusOptions = computed<SelectOptionData[]>(() => [

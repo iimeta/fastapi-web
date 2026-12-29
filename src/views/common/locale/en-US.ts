@@ -287,6 +287,7 @@ export default {
   'dict.provider.VolcEngine': 'Volcano Engine',
   'dict.provider.Bailian': 'Alibaba Bailian',
   'dict.provider.MiniMax': 'MiniMax',
+  'dict.provider.TypeSafe': 'TypeSafe',
   'dict.provider.Kling': 'Kling',
   'dict.provider.X': 'xAI',
   'dict.provider.Sand': 'Sand.ai',

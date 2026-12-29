@@ -172,6 +172,7 @@ const tencentLogo = makeSvgLogo(`
 `);
 
 const minimaxLogo = makeWordmarkLogo('MM', '#FF4D4F', '#FFFFFF', 22);
+const typesafeLogo = makeWordmarkLogo('TS', '#0F766E', '#FFFFFF', 22);
 const klingLogo = makeWordmarkLogo('KL', '#12B76A', '#FFFFFF', 22);
 const zhipuLogo = makeSvgLogo(`
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -335,6 +336,7 @@ const providerAssets: ProviderAsset[] = [
     logo: tencentLogo,
   },
   { aliases: ['minimax'], color: '#ff4d4f', logo: minimaxLogo },
+  { aliases: ['typesafe'], color: '#0f766e', logo: typesafeLogo },
   { aliases: ['kling', '可灵', '可靈'], color: '#12b76a', logo: klingLogo },
   { aliases: ['sand.ai', 'magi-'], color: '#111827', logo: sandLogo },
   {
@@ -511,6 +513,7 @@ const providerCompanyAssets: ProviderAsset[] = [
     logo: tencentLogo,
   },
   { aliases: ['minimax'], color: '#ff4d4f', logo: minimaxLogo },
+  { aliases: ['typesafe'], color: '#0f766e', logo: typesafeLogo },
   { aliases: ['kling', '可灵', '可靈'], color: '#12b76a', logo: klingLogo },
   { aliases: ['sand.ai', 'sand '], color: '#111827', logo: sandLogo },
   {
