@@ -907,6 +907,7 @@
 
   const handleQuickFill = async () => {
     const { data } = await quickFillModel({
+      provider_id: formData.value.provider_id,
       base_url: formData.value.base_url,
       key: formData.value.key,
     });

@@ -484,6 +484,105 @@
             </template>
           </a-input-number>
         </a-form-item>
+        <template v-if="modelType === '5' || modelType === '6'">
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.is_request_characters"
+            :label="$t('model.label.audio.is_request_characters')"
+            :tooltip="$t('model.tooltip.audio.is_request_characters')"
+          >
+            <a-switch v-model="formData.audio.is_request_characters" />
+          </a-form-item>
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.character_rate"
+            :label="$t('model.label.audio.character_rate')"
+            :tooltip="$t('model.tooltip.audio.character_rate')"
+          >
+            <a-input-number
+              v-model="formData.audio.character_rate"
+              placeholder="1"
+              :min="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.min_characters"
+            :label="$t('model.label.audio.min_characters')"
+          >
+            <a-input-number
+              v-model="formData.audio.min_characters"
+              placeholder="0"
+              :min="0"
+              :precision="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            field="audio.min_seconds"
+            :label="$t('model.label.audio.min_seconds')"
+          >
+            <a-input-number
+              v-model="formData.audio.min_seconds"
+              placeholder="0"
+              :min="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            field="audio.addons"
+            :label="$t('model.label.audio.addons')"
+            :tooltip="$t('model.tooltip.audio.addons')"
+          >
+            <a-space direction="vertical" fill>
+              <a-space
+                v-for="(addon, index) in formData.audio.addons"
+                :key="index"
+              >
+                <a-input
+                  v-model="addon.name"
+                  :placeholder="$t('model.placeholder.audio.addon.name')"
+                  allow-clear
+                />
+                <a-input-number
+                  v-model="addon.ratio"
+                  :placeholder="$t('model.placeholder.audio.addon.ratio')"
+                  :min="0"
+                  :max="9999999999999"
+                  :parser="parsePrice"
+                  allow-clear
+                >
+                  <template #prefix> {{ cs }} </template>
+                  <template #append> / min </template>
+                </a-input-number>
+                <a-input-number
+                  v-model="addon.min_seconds"
+                  :placeholder="$t('model.placeholder.audio.addon.min_seconds')"
+                  :min="0"
+                  allow-clear
+                />
+                <a-button
+                  type="secondary"
+                  shape="circle"
+                  @click="handleAudioAddonDel(index)"
+                >
+                  <icon-minus />
+                </a-button>
+              </a-space>
+              <a-button
+                type="primary"
+                shape="circle"
+                @click="handleAudioAddonAdd"
+              >
+                <icon-plus />
+              </a-button>
+            </a-space>
+          </a-form-item>
+        </template>
       </a-tab-pane>
 
       <!-- 音频缓存 -->
@@ -1816,6 +1915,17 @@
   };
 
   defineExpose({ validate });
+
+  const handleAudioAddonAdd = () => {
+    if (!formData.value.audio.addons) {
+      formData.value.audio.addons = [];
+    }
+    formData.value.audio.addons.push({ name: '', ratio: undefined });
+  };
+
+  const handleAudioAddonDel = (index: number) => {
+    formData.value.audio.addons?.splice(index, 1);
+  };
 
   const handleTextPricingAdd = (s?: string) => {
     const textPricing: TextPricing = {

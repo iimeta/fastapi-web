@@ -903,6 +903,18 @@
       label: 'transcriptions',
       value: 'transcriptions',
     },
+    {
+      label: 'dialogue',
+      value: 'dialogue',
+    },
+    {
+      label: 'voice_changer',
+      value: 'voice_changer',
+    },
+    {
+      label: 'sound_effects',
+      value: 'sound_effects',
+    },
   ]);
 
   const statusOptions = computed<SelectOptionData[]>(() => [

@@ -79,7 +79,8 @@
           ? 728
           : configFormData.action === 'model_agent_session_keep'
           ? 1080
-          : configFormData.action === 'api'
+          : configFormData.action === 'api' ||
+            configFormData.action === 'elevenlabs'
           ? 828
           : 728
       "
@@ -995,6 +996,10 @@
             :auto-size="{ minRows: 10, maxRows: 10 }"
           />
         </a-form-item>
+        <ElevenLabsConfig
+          v-if="configVisible && configFormData.action === 'elevenlabs'"
+          :model-value="configFormData.elevenlabs"
+        />
         <a-form-item
           v-for="(item, index) of configFormData.api.apis"
           v-show="configFormData.action === 'api'"
@@ -1581,6 +1586,7 @@
     ApiItem,
   } from '@/api/sys_config';
   import { useSysConfig } from '../composables/use-sys-config';
+  import ElevenLabsConfig from './elevenlabs.vue';
 
   const { setLoading } = useLoading(true);
   const { t } = useI18n();
@@ -1612,6 +1618,7 @@
     not_retry_error: {},
     not_shield_error: {},
     service_unavailable: {},
+    elevenlabs: {},
     general_api: {},
     api: {},
     model_agent_session_keep: {},
@@ -1926,6 +1933,8 @@
       configFormData.value.not_shield_error.whitelist_keys =
         data.not_shield_error.whitelist_keys ?? [];
       configFormData.value.service_unavailable = data.service_unavailable;
+      configFormData.value.elevenlabs = data.elevenlabs ?? { open: false };
+      configFormData.value.elevenlabs.voices = data.elevenlabs?.voices ?? [];
       configFormData.value.general_api = data.general_api;
       configFormData.value.api = data.api;
       configFormData.value.model_agent_session_keep =
@@ -2032,6 +2041,14 @@
           title: t('sys.config.item.title.service_unavailable'),
           desc: t('sys.config.item.desc.service_unavailable'),
           open: configFormData.value.service_unavailable.open,
+          config: true,
+          reset: true,
+        },
+        {
+          action: 'elevenlabs',
+          title: t('sys.config.item.title.elevenlabs'),
+          desc: t('sys.config.item.desc.elevenlabs'),
+          open: configFormData.value.elevenlabs.open,
           config: true,
           reset: true,
         },

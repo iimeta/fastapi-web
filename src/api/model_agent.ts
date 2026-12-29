@@ -246,6 +246,7 @@ export function submitModelAgentBatchOperate(data: ModelAgentBatchOperate) {
 }
 
 export interface QuickFillModelParams {
+  provider_id?: string;
   base_url: string;
   key: string;
 }

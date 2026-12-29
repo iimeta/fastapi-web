@@ -373,6 +373,30 @@ export interface ServiceUnavailable {
   ip_whitelist: string[];
 }
 
+export interface ElevenLabsVoice {
+  voice_id: string;
+  name?: string;
+  aliases?: string[];
+  scope?: string;
+  model_agents?: string[];
+  key_id?: string;
+  user_ids?: any[];
+  ratio?: number;
+  category?: string;
+  description?: string;
+  labels?: Record<string, string>;
+  preview_url?: string;
+}
+
+export interface ElevenLabs {
+  open: boolean;
+  speech_model?: string;
+  dialogue_model?: string;
+  voice_changer_model?: string;
+  sound_effects_model?: string;
+  voices: ElevenLabsVoice[];
+}
+
 export interface GeneralApi {
   open: boolean;
   ip_whitelist: string[];
@@ -442,6 +466,7 @@ export interface SysConfigDetail {
   model_agent_session_keep: ModelAgentSessionKeep;
   model_agent_session_keep_task: ModelAgentSessionKeepTask;
   service_unavailable: ServiceUnavailable;
+  elevenlabs: ElevenLabs;
   general_api: GeneralApi;
   test: Test;
   debug: Debug;
@@ -492,6 +517,7 @@ export interface SysConfigUpdate {
   model_agent_session_keep: ModelAgentSessionKeep;
   model_agent_session_keep_task: ModelAgentSessionKeepTask;
   service_unavailable: ServiceUnavailable;
+  elevenlabs: ElevenLabs;
   general_api: GeneralApi;
   test: Test;
   debug: Debug;

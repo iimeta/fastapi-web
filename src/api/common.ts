@@ -67,10 +67,34 @@ export interface VisionPricing {
   is_default: string;
 }
 
+export interface AudioAddonPricing {
+  name?: string;
+  ratio: any;
+  min_seconds?: any;
+}
+
 export interface AudioPricing {
   input_ratio: any;
   output_ratio: any;
   read_ratio?: any;
+  is_request_characters?: boolean;
+  character_rate?: any;
+  min_characters?: any;
+  min_seconds?: any;
+  addons?: AudioAddonPricing[];
+}
+
+export interface AudioUsage {
+  voice_ids?: string[];
+  output_format?: string;
+  characters?: number;
+  character_cost?: number;
+  seconds?: number;
+  channels?: number;
+  voice_ratio?: number;
+  addons?: string[];
+  unit?: string;
+  source?: string;
 }
 
 export interface VideoPricing {
@@ -173,6 +197,7 @@ export interface AudioSpend {
   pricing: AudioPricing;
   input_tokens: number;
   output_tokens: number;
+  addon_tokens?: number;
   spend_tokens: number;
 }
 
@@ -247,6 +272,12 @@ export const ENDPOINTS = [
   { value: '/v1/embeddings', label: '/v1/embeddings' },
   { value: '/v1/moderations', label: '/v1/moderations' },
   { value: '/v1/realtime', label: '/v1/realtime' },
+  // ElevenLabs 官方接口 (value = 规范化路径, 不含音色ID)
+  { value: '/v1/text-to-speech', label: '/v1/text-to-speech' },
+  { value: '/v1/text-to-dialogue', label: '/v1/text-to-dialogue' },
+  { value: '/v1/speech-to-text', label: '/v1/speech-to-text' },
+  { value: '/v1/voice-changer', label: '/v1/voice-changer' },
+  { value: '/v1/sound-generation', label: '/v1/sound-generation' },
   // Google (value = action)
   { value: 'generateContent', label: 'generateContent' },
   { value: 'streamGenerateContent', label: 'streamGenerateContent' },
