@@ -1211,6 +1211,7 @@
             `video_generation[${index}].once_ratio`
           "
           :label="`${index + 1}. ` + $t('model.label.video_generation')"
+          class="pricing-form-item--video"
           :rules="[
             {
               required: true,
@@ -1296,6 +1297,61 @@
           >
             <icon-minus />
           </a-button>
+          <a-button type="text" @click="toggleVideoConditions(index)">
+            {{ $t('model.label.video_generation.conditions') }}
+          </a-button>
+          <div
+            v-if="isVideoConditionsVisible(index)"
+            class="pricing-video-conditions"
+          >
+            <a-select
+              v-if="isVideoResolutionMode(index)"
+              v-model="formData.video_generation[index].video_input"
+              :placeholder="$t('model.label.video_generation.video_input')"
+              :options="videoInputOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-select
+              v-model="formData.video_generation[index].dynamic_range"
+              :placeholder="$t('model.label.video_generation.dynamic_range')"
+              :options="videoDynamicRangeOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-select
+              v-model="formData.video_generation[index].audio"
+              :placeholder="$t('model.label.video_generation.audio')"
+              :options="videoAudioOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-input
+              v-model="formData.video_generation[index].served_model"
+              :placeholder="$t('model.label.video_generation.served_model')"
+              allow-clear
+              class="pricing-input--video-served-model"
+            />
+            <template v-if="!isVolcEngineProvider">
+              <a-input-number
+                v-model="formData.video_generation[index].input_ratio"
+                :placeholder="$t('model.label.video_generation.input_ratio')"
+                :min="0"
+                :max="9999999999999"
+                :parser="parsePrice"
+                allow-clear
+                class="pricing-input--video-input-price"
+              >
+                <template #prefix> {{ cs }} </template>
+                <template #append> {{ $t('unit.second') }} </template>
+              </a-input-number>
+              <a-checkbox
+                v-model="formData.video_generation[index].is_exact_seconds"
+              >
+                {{ $t('model.label.video_generation.is_exact_seconds') }}
+              </a-checkbox>
+            </template>
+          </div>
         </a-form-item>
       </a-tab-pane>
 
@@ -1653,6 +1709,63 @@
 
   const isVideoResolutionMode = (index: number) =>
     formData.value.video_generation[index]?.mode === 'resolution';
+
+  // 细分条件: 为空表示不限
+  const videoInputOptions = [
+    {
+      label: t('model.dict.mode.no_video_input'),
+      value: 'no_video_input',
+    },
+    {
+      label: t('model.dict.mode.has_video_input'),
+      value: 'has_video_input',
+    },
+  ];
+
+  const videoDynamicRangeOptions = [
+    { label: 'SDR', value: 'sdr' },
+    { label: 'HDR', value: 'hdr' },
+  ];
+
+  const videoAudioOptions = [
+    { label: t('model.dict.video_audio.on'), value: 'on' },
+    { label: t('model.dict.video_audio.off'), value: 'off' },
+  ];
+
+  const isVolcEngineProvider = computed(
+    () =>
+      provider.value?.code === 'VolcEngine' ||
+      provider.value?.name === '火山引擎'
+  );
+
+  const videoConditionsVisible = ref(
+    new WeakMap<VideoGenerationPricing, boolean>()
+  );
+
+  const isVideoConditionsVisible = (index: number) => {
+    const p = formData.value.video_generation[index];
+    if (!p) {
+      return false;
+    }
+    return (
+      videoConditionsVisible.value.get(p) ??
+      !!(
+        p.video_input ||
+        p.dynamic_range ||
+        p.audio ||
+        p.served_model ||
+        p.input_ratio ||
+        p.is_exact_seconds
+      )
+    );
+  };
+
+  const toggleVideoConditions = (index: number) => {
+    videoConditionsVisible.value.set(
+      formData.value.video_generation[index],
+      !isVideoConditionsVisible(index)
+    );
+  };
 
   const activeKey = ref();
   const lastLength = ref(0);
@@ -2557,6 +2670,31 @@
   }
 
   .pricing-input--video-price {
+    width: 239px;
+  }
+
+  .pricing-form-item--video :deep(.arco-form-item-content-flex) {
+    flex-wrap: wrap;
+  }
+
+  .pricing-video-conditions {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  :deep(.pricing-select--video-condition) {
+    width: 118px;
+  }
+
+  .pricing-input--video-served-model {
+    width: 180px;
+  }
+
+  .pricing-input--video-input-price {
     width: 239px;
   }
 

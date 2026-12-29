@@ -316,6 +316,7 @@ export default {
   'sys.config.label.video_task.storage_expires_at': 'Expiration Time',
   'sys.config.placeholder.video_task.storage_expires_at': 'Resource file expiration time. Empty defaults to task expiration time.',
   'sys.config.label.video_task.storage_expired_delete': 'Delete on Expiration',
+  'sys.config.label.video_task.is_show_upstream_cost': 'Return Upstream Cost Fields',
   'sys.config.placeholder.file_task.lock_minutes': 'Enter single file task timeout',
   'sys.config.label.file_task.is_enable_storage': 'Enable Storage',
   'sys.config.label.file_task.storage_dir': 'Storage Directory',

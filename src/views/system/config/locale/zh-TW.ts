@@ -316,6 +316,7 @@ export default {
   'sys.config.label.video_task.storage_expires_at': '過期時間',
   'sys.config.placeholder.video_task.storage_expires_at': '資源檔案的過期時間, 為空默認使用任務的過期時間',
   'sys.config.label.video_task.storage_expired_delete': '過期刪除',
+  'sys.config.label.video_task.is_show_upstream_cost': '返回上游成本欄位',
   'sys.config.placeholder.file_task.lock_minutes': '請輸入單次檔案任務超時時間',
   'sys.config.label.file_task.is_enable_storage': '啟用儲存',
   'sys.config.label.file_task.storage_dir': '儲存目錄',

@@ -114,6 +114,7 @@ export default {
   'log.columns.spend.image.generation.n': 'Images',
   'log.columns.spend.video_generation.mode': 'Mode',
   'log.columns.spend.video_generation.seconds': 'Seconds',
+  'log.columns.spend.video_generation.is_estimated': 'Estimated',
   'log.columns.spend.once_ratio': 'Price',
   'log.columns.spend.model_time_rule': 'Model Multiplier',
   'log.columns.spend.group_time_rule': 'Group Multiplier',

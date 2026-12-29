@@ -546,6 +546,13 @@
           />
         </a-form-item>
         <a-form-item
+          v-if="configFormData.action === 'video_task'"
+          field="video_task.is_show_upstream_cost"
+          :label="$t('sys.config.label.video_task.is_show_upstream_cost')"
+        >
+          <a-switch v-model="configFormData.video_task.is_show_upstream_cost" />
+        </a-form-item>
+        <a-form-item
           v-if="configFormData.action === 'file_task'"
           field="file_task.cron"
           :label="$t('sys.config.label.cron')"
