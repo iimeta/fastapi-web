@@ -116,6 +116,20 @@
         />
         / M
       </template>
+      <template #write_30m_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_30m_ratio"
+        />
+        / M
+      </template>
+      <template #write_12h_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_12h_ratio"
+        />
+        / M
+      </template>
     </a-table>
 
     <!-- 音频 -->
@@ -149,6 +163,22 @@
         / M
       </template>
     </a-table>
+    <a-space
+      v-if="
+        pricing.billing_items.includes('audio') && pricing.audio?.addons?.length
+      "
+      wrap
+      class="pricing-detail-table-spacing"
+    >
+      <a-tag v-for="addon in pricing.audio.addons" :key="addon.name">
+        {{ $t('model.label.audio.addons') }} {{ addon.name }}:
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="addon.ratio"
+        />
+        / min
+      </a-tag>
+    </a-space>
 
     <!-- 音频缓存 -->
     <a-table
@@ -263,6 +293,20 @@
         <Quota
           :currency-symbol="props.modelValue?.currency_symbol"
           :model-value="record.write_1h_ratio"
+        />
+        / M
+      </template>
+      <template #write_30m_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_30m_ratio"
+        />
+        / M
+      </template>
+      <template #write_12h_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_12h_ratio"
         />
         / M
       </template>
@@ -451,8 +495,22 @@
           {{ record.resolution }}
         </template>
         <template v-else> {{ record.width }} × {{ record.height }} </template>
+        <template v-for="item in getVideoConditions(record)" :key="item">
+          <br />
+          {{ item }}
+        </template>
       </template>
       <template #once_ratio="{ record }">
+        <template v-if="record.input_ratio">
+          {{ $t('model.label.video_generation.input') }}
+          <Quota
+            :currency-symbol="props.modelValue?.currency_symbol"
+            :model-value="record.input_ratio"
+          />
+          / {{ $t('unit.second') }}
+          <br />
+          {{ $t('model.label.video_generation.output') }}
+        </template>
         <Quota
           :currency-symbol="props.modelValue?.currency_symbol"
           :model-value="record.once_ratio"
@@ -535,8 +593,10 @@
 </template>
 
 <script lang="ts" setup>
+  import { hasCacheTTLPrice } from '@/utils/cache-ttl';
   import { ref, watch, computed } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import useVideoPricing from '@/hooks/video-pricing';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import {
     Pricing,
@@ -556,6 +616,7 @@
   import { formatImageGenerationSize } from '@/utils/common';
 
   const { t } = useI18n();
+  const { getVideoConditions } = useVideoPricing();
 
   const props = defineProps<{
     modelValue: Pricing;
@@ -776,6 +837,24 @@
               },
             ]
           : []),
+        ...(hasCacheTTLPrice(textCachePricing.value)
+          ? [
+              {
+                title: t('model.label.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('model.label.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
       ],
     },
   ]);
@@ -935,6 +1014,24 @@
                 title: t('model.label.tiered.write_1h_ratio'),
                 dataIndex: 'write_1h_ratio',
                 slotName: 'write_1h_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
+        ...(hasCacheTTLPrice(tieredTextCachePricing.value)
+          ? [
+              {
+                title: t('model.label.tiered.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('model.label.tiered.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
                 align: 'center' as const,
                 width: 100,
               },

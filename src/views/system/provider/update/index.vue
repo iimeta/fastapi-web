@@ -185,6 +185,10 @@
       value: t('provider.dict.name.TypeSafe'),
     },
     {
+      label: t('provider.dict.name.Kling'),
+      value: t('provider.dict.name.Kling'),
+    },
+    {
       label: t('provider.dict.name.X'),
       value: t('provider.dict.name.X'),
     },
@@ -201,6 +205,10 @@
       value: t('provider.dict.name.VolcEngine'),
     },
     {
+      label: t('provider.dict.name.Sand'),
+      value: t('provider.dict.name.Sand'),
+    },
+    {
       label: t('provider.dict.name.AWSClaude'),
       value: t('provider.dict.name.AWSClaude'),
     },
@@ -211,6 +219,10 @@
     {
       label: t('provider.dict.name.GCPGemini'),
       value: t('provider.dict.name.GCPGemini'),
+    },
+    {
+      label: t('provider.dict.name.ElevenLabs'),
+      value: t('provider.dict.name.ElevenLabs'),
     },
     {
       label: t('provider.dict.name.FastAPI'),
@@ -264,6 +276,10 @@
       value: t('provider.dict.code.TypeSafe'),
     },
     {
+      label: t('provider.dict.code.Kling'),
+      value: t('provider.dict.code.Kling'),
+    },
+    {
       label: t('provider.dict.code.X'),
       value: t('provider.dict.code.X'),
     },
@@ -284,6 +300,10 @@
       value: t('provider.dict.code.Doubao'),
     },
     {
+      label: t('provider.dict.code.Sand'),
+      value: t('provider.dict.code.Sand'),
+    },
+    {
       label: t('provider.dict.code.AWSClaude'),
       value: t('provider.dict.code.AWSClaude'),
     },
@@ -294,6 +314,10 @@
     {
       label: t('provider.dict.code.GCPGemini'),
       value: t('provider.dict.code.GCPGemini'),
+    },
+    {
+      label: t('provider.dict.code.ElevenLabs'),
+      value: t('provider.dict.code.ElevenLabs'),
     },
     {
       label: t('provider.dict.code.FastAPI'),

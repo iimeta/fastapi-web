@@ -1,7 +1,7 @@
 import axios from 'axios';
 import qs from 'query-string';
 import { ForwardConfig, FallbackConfig } from './model';
-import { Spend } from './common';
+import { AudioUsage, Spend } from './common';
 
 export interface TextPage {
   id: string;
@@ -265,6 +265,7 @@ export interface AudioPage {
   key_name: string;
   model: string;
   action: string;
+  audio_usage?: AudioUsage;
   total_tokens: number;
   total_time: number;
   internal_time: number;
@@ -290,6 +291,7 @@ export function queryAudioPage(params: AudioPageParams) {
 
 export interface AudioDetail {
   id: string;
+  audio_usage?: AudioUsage;
   trace_id: string;
   host: string;
   method: string;

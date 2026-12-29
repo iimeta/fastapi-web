@@ -79,6 +79,13 @@
           $t(`dict.model_type.${currentData.model_type}`)
         }}</span>
       </a-descriptions-item>
+      <a-descriptions-item
+        v-if="!loading && currentData.audio_usage"
+        :label="$t('log.detail.audio_usage')"
+        :span="2"
+      >
+        <audio-usage :usage="currentData.audio_usage" />
+      </a-descriptions-item>
       <a-descriptions-item :label="$t('log.detail.prompt')" :span="2">
         <a-skeleton v-if="loading" :animation="true">
           <a-skeleton-line :rows="1" />
@@ -436,6 +443,13 @@
           />
         </span>
       </a-descriptions-item>
+      <a-descriptions-item
+        v-if="!loading && currentData.audio_usage"
+        :label="$t('log.detail.audio_usage')"
+        :span="2"
+      >
+        <audio-usage :usage="currentData.audio_usage" />
+      </a-descriptions-item>
       <a-descriptions-item :label="$t('log.detail.prompt')" :span="2">
         <a-skeleton v-if="loading" :animation="true">
           <a-skeleton-line :rows="1" />
@@ -728,6 +742,7 @@
   import { Spend } from '@/api/common';
   import Quota from '@/views/common/quota.vue';
   import SpendDetail from '../components/spend.vue';
+  import AudioUsage from '../components/audio-usage.vue';
   import RequestIds from '../components/request-ids.vue';
   import 'vue-json-pretty/lib/styles.css';
 

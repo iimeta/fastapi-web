@@ -282,6 +282,26 @@
       />
       / M
     </template>
+    <template #write_30m_tokens="{ record }">
+      {{ parseQuota(record.write_30m_tokens) || '0' }}
+    </template>
+    <template #write_30m_ratio="{ record }">
+      <Quota
+        :currency-symbol="props.modelValue.currency_symbol"
+        :model-value="write30MPrice(record.pricing)"
+      />
+      / M
+    </template>
+    <template #write_12h_tokens="{ record }">
+      {{ parseQuota(record.write_12h_tokens) || '0' }}
+    </template>
+    <template #write_12h_ratio="{ record }">
+      <Quota
+        :currency-symbol="props.modelValue.currency_symbol"
+        :model-value="write12HPrice(record.pricing)"
+      />
+      / M
+    </template>
     <template #spend_tokens="{ record }">
       <Quota
         :currency-symbol="props.modelValue.currency_symbol"
@@ -311,7 +331,7 @@
     </template>
     <template #output_tokens="{ record }">
       {{
-        modelType === 6
+        modelType === 5 || modelType === 6
           ? record.output_tokens / 1000000 || '0'
           : record.output_tokens || '0'
       }}
@@ -484,6 +504,26 @@
       <Quota
         :currency-symbol="props.modelValue.currency_symbol"
         :model-value="record.pricing.write_1h_ratio"
+      />
+      / M
+    </template>
+    <template #write_30m_tokens="{ record }">
+      {{ parseQuota(record.write_30m_tokens) || '0' }}
+    </template>
+    <template #write_30m_ratio="{ record }">
+      <Quota
+        :currency-symbol="props.modelValue.currency_symbol"
+        :model-value="write30MPrice(record.pricing)"
+      />
+      / M
+    </template>
+    <template #write_12h_tokens="{ record }">
+      {{ parseQuota(record.write_12h_tokens) || '0' }}
+    </template>
+    <template #write_12h_ratio="{ record }">
+      <Quota
+        :currency-symbol="props.modelValue.currency_symbol"
+        :model-value="write12HPrice(record.pricing)"
       />
       / M
     </template>
@@ -723,14 +763,38 @@
       <template v-else>
         {{ record.pricing.width }} × {{ record.pricing.height }}
       </template>
+      <template v-for="item in getVideoConditions(record.pricing)" :key="item">
+        <br />
+        {{ item }}
+      </template>
     </template>
     <template #seconds="{ record }">
-      {{ record.seconds || '-' }}
+      <template v-if="record.input_seconds">
+        {{ $t('model.label.video_generation.input') }}
+        {{ record.input_seconds }}
+        <br />
+        {{ $t('model.label.video_generation.output') }}
+      </template>
+      {{ record.output_seconds || record.seconds || '-' }}
+      <template v-if="record.is_estimated">
+        <br />
+        {{ $t('log.columns.spend.video_generation.is_estimated') }}
+      </template>
     </template>
     <template #input_tokens="{ record }">
       {{ record.input_tokens || '-' }}
     </template>
     <template #once_ratio="{ record }">
+      <template v-if="record.pricing.input_ratio">
+        {{ $t('model.label.video_generation.input') }}
+        <Quota
+          :currency-symbol="props.modelValue.currency_symbol"
+          :model-value="record.pricing.input_ratio"
+        />
+        / {{ $t('unit.second') }}
+        <br />
+        {{ $t('model.label.video_generation.output') }}
+      </template>
       <Quota
         :currency-symbol="props.modelValue.currency_symbol"
         :model-value="record.pricing.once_ratio"
@@ -839,8 +903,15 @@
 </template>
 
 <script lang="ts" setup>
+  import {
+    hasCacheTTLPrice,
+    hasCacheTTLTokens,
+    write12HPrice,
+    write30MPrice,
+  } from '@/utils/cache-ttl';
   import { computed, ref, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import useVideoPricing from '@/hooks/video-pricing';
   import { parseQuota, formatImageGenerationSize } from '@/utils/common';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import {
@@ -862,6 +933,7 @@
   import Quota from '@/views/common/quota.vue';
 
   const { t } = useI18n();
+  const { getVideoConditions } = useVideoPricing();
 
   const props = defineProps<{
     modelValue: Spend;
@@ -1021,6 +1093,12 @@
                 align: 'center' as const,
                 width: 100,
               },
+            ]
+          : []),
+        // 有分档价格时由下面的 30m/12h 价格代替
+        ...(!isClaudeProvider.value &&
+        !hasCacheTTLPrice([textCacheSpend.value[0]?.pricing])
+          ? [
               {
                 title: t('log.columns.spend.write_ratio'),
                 dataIndex: 'write_ratio',
@@ -1062,6 +1140,42 @@
               },
             ]
           : []),
+        ...(hasCacheTTLTokens(textCacheSpend.value)
+          ? [
+              {
+                title: t('log.columns.spend.write_30m_tokens'),
+                dataIndex: 'write_30m_tokens',
+                slotName: 'write_30m_tokens',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('log.columns.spend.write_12h_tokens'),
+                dataIndex: 'write_12h_tokens',
+                slotName: 'write_12h_tokens',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
+        ...(hasCacheTTLPrice([textCacheSpend.value[0]?.pricing])
+          ? [
+              {
+                title: t('log.columns.spend.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 90,
+              },
+              {
+                title: t('log.columns.spend.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
+                align: 'center' as const,
+                width: 90,
+              },
+            ]
+          : []),
         {
           title: t('log.columns.spend.spend_tokens'),
           dataIndex: 'spend_tokens',
@@ -1100,7 +1214,7 @@
         },
         {
           title: t(
-            props.modelType === 6
+            props.modelType === 5 || props.modelType === 6
               ? 'log.columns.spend.audio.output_tokens'
               : 'log.columns.spend.output_tokens'
           ),
@@ -1291,6 +1405,12 @@
                 align: 'center' as const,
                 width: 100,
               },
+            ]
+          : []),
+        // 有分档价格时由下面的 30m/12h 价格代替
+        ...(!isClaudeProvider.value &&
+        !hasCacheTTLPrice([tieredTextCacheSpend.value[0]?.pricing])
+          ? [
               {
                 title: t('model.label.tiered.write_ratio'),
                 dataIndex: 'write_ratio',
@@ -1329,6 +1449,42 @@
                 slotName: 'write_1h_ratio',
                 align: 'center' as const,
                 width: 100,
+              },
+            ]
+          : []),
+        ...(hasCacheTTLTokens(tieredTextCacheSpend.value)
+          ? [
+              {
+                title: t('log.columns.spend.write_30m_tokens'),
+                dataIndex: 'write_30m_tokens',
+                slotName: 'write_30m_tokens',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('log.columns.spend.write_12h_tokens'),
+                dataIndex: 'write_12h_tokens',
+                slotName: 'write_12h_tokens',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
+        ...(hasCacheTTLPrice([tieredTextCacheSpend.value[0]?.pricing])
+          ? [
+              {
+                title: t('log.columns.spend.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 90,
+              },
+              {
+                title: t('log.columns.spend.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
+                align: 'center' as const,
+                width: 90,
               },
             ]
           : []),

@@ -28,6 +28,8 @@ export interface CachePricing {
   write_ratio?: any;
   write_5m_ratio?: any;
   write_1h_ratio?: any;
+  write_30m_ratio?: any;
+  write_12h_ratio?: any;
   mode?: string;
   gt?: any;
   lte?: any;
@@ -67,10 +69,34 @@ export interface VisionPricing {
   is_default: string;
 }
 
+export interface AudioAddonPricing {
+  name?: string;
+  ratio: any;
+  min_seconds?: any;
+}
+
 export interface AudioPricing {
   input_ratio: any;
   output_ratio: any;
   read_ratio?: any;
+  is_request_characters?: boolean;
+  character_rate?: any;
+  min_characters?: any;
+  min_seconds?: any;
+  addons?: AudioAddonPricing[];
+}
+
+export interface AudioUsage {
+  voice_ids?: string[];
+  output_format?: string;
+  characters?: number;
+  character_cost?: number;
+  seconds?: number;
+  channels?: number;
+  voice_ratio?: number;
+  addons?: string[];
+  unit?: string;
+  source?: string;
 }
 
 export interface VideoPricing {
@@ -86,6 +112,13 @@ export interface VideoGenerationPricing {
   resolution?: any;
   once_ratio: any;
   is_default: string;
+  video_input?: string;
+  dynamic_range?: string;
+  audio?: string;
+  served_model?: string;
+  input_ratio?: any;
+  is_exact_seconds?: boolean;
+  is_input_min_output?: boolean;
 }
 
 export interface SearchPricing {
@@ -135,6 +168,8 @@ export interface CacheSpend {
   write_tokens: number;
   write_5m_tokens: number;
   write_1h_tokens: number;
+  write_30m_tokens?: number;
+  write_12h_tokens?: number;
   spend_tokens: number;
 }
 
@@ -166,6 +201,7 @@ export interface AudioSpend {
   pricing: AudioPricing;
   input_tokens: number;
   output_tokens: number;
+  addon_tokens?: number;
   spend_tokens: number;
 }
 
@@ -179,6 +215,9 @@ export interface VideoSpend {
 export interface VideoGenerationSpend {
   pricing: VideoGenerationPricing;
   seconds: number;
+  input_seconds?: number;
+  output_seconds?: number;
+  is_estimated?: boolean;
   spend_tokens: number;
 }
 
@@ -240,6 +279,12 @@ export const ENDPOINTS = [
   { value: '/v1/realtime', label: '/v1/realtime' },
   // TypeSafe
   { value: '/typesafe/v1/systemone', label: '/typesafe/v1/systemone' },
+  // ElevenLabs 官方接口 (value = 规范化路径, 不含音色ID)
+  { value: '/v1/text-to-speech', label: '/v1/text-to-speech' },
+  { value: '/v1/text-to-dialogue', label: '/v1/text-to-dialogue' },
+  { value: '/v1/speech-to-text', label: '/v1/speech-to-text' },
+  { value: '/v1/voice-changer', label: '/v1/voice-changer' },
+  { value: '/v1/sound-generation', label: '/v1/sound-generation' },
   // Google (value = action)
   { value: 'generateContent', label: 'generateContent' },
   { value: 'streamGenerateContent', label: 'streamGenerateContent' },

@@ -366,12 +366,13 @@
             allow-clear
             class="pricing-field--spaced"
             :class="{
-              'pricing-text-cache-read-ratio': !isClaudeProvider,
+              'pricing-text-cache-read-ratio': !isClaudeProvider && !isCacheTTL,
               'pricing-input--compact': isClaudeProvider,
+              'pricing-input--cache-ttl': isCacheTTL,
             }"
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="!isClaudeProvider"
@@ -381,10 +382,14 @@
             :max="9999999999999"
             :parser="parsePrice"
             allow-clear
-            class="pricing-text-cache-write-ratio"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl pricing-field--spaced'
+                : 'pricing-text-cache-write-ratio'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="isClaudeProvider"
@@ -411,6 +416,30 @@
           >
             <template #prefix> {{ cs }} </template>
             <template #append> / M </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            v-model="formData.text_cache[index].write_30m_ratio"
+            :placeholder="$t('model.placeholder.write_30m_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl pricing-field--spaced"
+          >
+            <template #prefix> {{ cs }} </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            v-model="formData.text_cache[index].write_12h_ratio"
+            :placeholder="$t('model.placeholder.write_12h_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl"
+          >
+            <template #prefix> {{ cs }} </template>
           </a-input-number>
           <a-button
             type="primary"
@@ -484,6 +513,105 @@
             </template>
           </a-input-number>
         </a-form-item>
+        <template v-if="modelType === '5' || modelType === '6'">
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.is_request_characters"
+            :label="$t('model.label.audio.is_request_characters')"
+            :tooltip="$t('model.tooltip.audio.is_request_characters')"
+          >
+            <a-switch v-model="formData.audio.is_request_characters" />
+          </a-form-item>
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.character_rate"
+            :label="$t('model.label.audio.character_rate')"
+            :tooltip="$t('model.tooltip.audio.character_rate')"
+          >
+            <a-input-number
+              v-model="formData.audio.character_rate"
+              placeholder="1"
+              :min="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            v-if="modelType === '5'"
+            field="audio.min_characters"
+            :label="$t('model.label.audio.min_characters')"
+          >
+            <a-input-number
+              v-model="formData.audio.min_characters"
+              placeholder="0"
+              :min="0"
+              :precision="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            field="audio.min_seconds"
+            :label="$t('model.label.audio.min_seconds')"
+          >
+            <a-input-number
+              v-model="formData.audio.min_seconds"
+              placeholder="0"
+              :min="0"
+              allow-clear
+              class="input"
+            />
+          </a-form-item>
+          <a-form-item
+            field="audio.addons"
+            :label="$t('model.label.audio.addons')"
+            :tooltip="$t('model.tooltip.audio.addons')"
+          >
+            <a-space direction="vertical" fill>
+              <a-space
+                v-for="(addon, index) in formData.audio.addons"
+                :key="index"
+              >
+                <a-input
+                  v-model="addon.name"
+                  :placeholder="$t('model.placeholder.audio.addon.name')"
+                  allow-clear
+                />
+                <a-input-number
+                  v-model="addon.ratio"
+                  :placeholder="$t('model.placeholder.audio.addon.ratio')"
+                  :min="0"
+                  :max="9999999999999"
+                  :parser="parsePrice"
+                  allow-clear
+                >
+                  <template #prefix> {{ cs }} </template>
+                  <template #append> / min </template>
+                </a-input-number>
+                <a-input-number
+                  v-model="addon.min_seconds"
+                  :placeholder="$t('model.placeholder.audio.addon.min_seconds')"
+                  :min="0"
+                  allow-clear
+                />
+                <a-button
+                  type="secondary"
+                  shape="circle"
+                  @click="handleAudioAddonDel(index)"
+                >
+                  <icon-minus />
+                </a-button>
+              </a-space>
+              <a-button
+                type="primary"
+                shape="circle"
+                @click="handleAudioAddonAdd"
+              >
+                <icon-plus />
+              </a-button>
+            </a-space>
+          </a-form-item>
+        </template>
       </a-tab-pane>
 
       <!-- 音频缓存 -->
@@ -679,9 +807,10 @@
             hide-button
             :class="{
               'pricing-input-number--smallish pricing-field--spaced':
-                !isClaudeProvider,
+                !isClaudeProvider && !isCacheTTL,
               'pricing-input-number--tiny pricing-field--spaced-sm':
-                isClaudeProvider,
+                isClaudeProvider || isCacheTTL,
+              'pricing-input--cache-ttl-gt': isCacheTTL,
             }"
           >
           </a-input-number>
@@ -696,9 +825,10 @@
             hide-button
             :class="{
               'pricing-input-number--medium-lg pricing-field--offset':
-                !isClaudeProvider,
+                !isClaudeProvider && !isCacheTTL,
               'pricing-input-number--small pricing-field--offset-both':
-                isClaudeProvider,
+                isClaudeProvider || isCacheTTL,
+              'pricing-input--cache-ttl-lte': isCacheTTL,
             }"
           >
             <template #append> / k </template>
@@ -725,10 +855,15 @@
             :max="9999999999999"
             :parser="parsePrice"
             hide-button
-            class="pricing-field--spaced pricing-input-number--cache"
+            class="pricing-field--spaced"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl-tiered'
+                : 'pricing-input-number--cache'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="!isClaudeProvider"
@@ -739,10 +874,14 @@
             :max="9999999999999"
             :parser="parsePrice"
             hide-button
-            class="pricing-input-number--cache"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl-tiered pricing-field--spaced'
+                : 'pricing-input-number--cache'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="isClaudeProvider"
@@ -770,6 +909,32 @@
           >
             <template #prefix> {{ cs }} </template>
             <template #append> / M </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            :key="'ttc-write-30m-' + index"
+            v-model="formData.tiered_text_cache[index].write_30m_ratio"
+            :placeholder="$t('model.placeholder.write_30m_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl-tiered pricing-field--spaced"
+          >
+            <template #prefix> {{ cs }} </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            :key="'ttc-write-12h-' + index"
+            v-model="formData.tiered_text_cache[index].write_12h_ratio"
+            :placeholder="$t('model.placeholder.write_12h_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl-tiered"
+          >
+            <template #prefix> {{ cs }} </template>
           </a-input-number>
           <a-button
             type="primary"
@@ -1211,6 +1376,7 @@
             `video_generation[${index}].once_ratio`
           "
           :label="`${index + 1}. ` + $t('model.label.video_generation')"
+          class="pricing-form-item--video"
           :rules="[
             {
               required: true,
@@ -1296,6 +1462,66 @@
           >
             <icon-minus />
           </a-button>
+          <a-button type="text" @click="toggleVideoConditions(index)">
+            {{ $t('model.label.video_generation.conditions') }}
+          </a-button>
+          <div
+            v-if="isVideoConditionsVisible(index)"
+            class="pricing-video-conditions"
+          >
+            <a-select
+              v-if="isVideoResolutionMode(index)"
+              v-model="formData.video_generation[index].video_input"
+              :placeholder="$t('model.label.video_generation.video_input')"
+              :options="videoInputOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-select
+              v-model="formData.video_generation[index].dynamic_range"
+              :placeholder="$t('model.label.video_generation.dynamic_range')"
+              :options="videoDynamicRangeOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-select
+              v-model="formData.video_generation[index].audio"
+              :placeholder="$t('model.label.video_generation.audio')"
+              :options="videoAudioOptions"
+              allow-clear
+              class="pricing-select--video-condition"
+            />
+            <a-input
+              v-model="formData.video_generation[index].served_model"
+              :placeholder="$t('model.label.video_generation.served_model')"
+              allow-clear
+              class="pricing-input--video-served-model"
+            />
+            <template v-if="!isVolcEngineProvider">
+              <a-input-number
+                v-model="formData.video_generation[index].input_ratio"
+                :placeholder="$t('model.label.video_generation.input_ratio')"
+                :min="0"
+                :max="9999999999999"
+                :parser="parsePrice"
+                allow-clear
+                class="pricing-input--video-input-price"
+              >
+                <template #prefix> {{ cs }} </template>
+                <template #append> {{ $t('unit.second') }} </template>
+              </a-input-number>
+              <a-checkbox
+                v-model="formData.video_generation[index].is_exact_seconds"
+              >
+                {{ $t('model.label.video_generation.is_exact_seconds') }}
+              </a-checkbox>
+              <a-checkbox
+                v-model="formData.video_generation[index].is_input_min_output"
+              >
+                {{ $t('model.label.video_generation.is_input_min_output') }}
+              </a-checkbox>
+            </template>
+          </div>
         </a-form-item>
       </a-tab-pane>
 
@@ -1434,6 +1660,7 @@
   import { useAppStore } from '@/store';
   import { parsePrice } from '@/utils/common';
   import { ProviderList, queryProviderList } from '@/api/provider';
+  import { hasCacheTTLPrice, isCacheTTLProvider } from '@/utils/cache-ttl';
   import {
     Pricing,
     TextPricing,
@@ -1472,6 +1699,15 @@
       name.includes('anthropic')
     );
   });
+
+  // 切换提供商后仍显示已配置的分档价格, 避免看不到却在计费
+  const isCacheTTL = computed(
+    () =>
+      !isClaudeProvider.value &&
+      (isCacheTTLProvider(provider.value?.code, provider.value?.name) ||
+        hasCacheTTLPrice(formData.value.text_cache) ||
+        hasCacheTTLPrice(formData.value.tiered_text_cache))
+  );
 
   const migrateCacheWriteRatio = () => {
     if (!isClaudeProvider.value) return;
@@ -1654,6 +1890,64 @@
   const isVideoResolutionMode = (index: number) =>
     formData.value.video_generation[index]?.mode === 'resolution';
 
+  // 细分条件: 为空表示不限
+  const videoInputOptions = [
+    {
+      label: t('model.dict.mode.no_video_input'),
+      value: 'no_video_input',
+    },
+    {
+      label: t('model.dict.mode.has_video_input'),
+      value: 'has_video_input',
+    },
+  ];
+
+  const videoDynamicRangeOptions = [
+    { label: 'SDR', value: 'sdr' },
+    { label: 'HDR', value: 'hdr' },
+  ];
+
+  const videoAudioOptions = [
+    { label: t('model.dict.video_audio.on'), value: 'on' },
+    { label: t('model.dict.video_audio.off'), value: 'off' },
+  ];
+
+  const isVolcEngineProvider = computed(
+    () =>
+      provider.value?.code === 'VolcEngine' ||
+      provider.value?.name === '火山引擎'
+  );
+
+  const videoConditionsVisible = ref(
+    new WeakMap<VideoGenerationPricing, boolean>()
+  );
+
+  const isVideoConditionsVisible = (index: number) => {
+    const p = formData.value.video_generation[index];
+    if (!p) {
+      return false;
+    }
+    return (
+      videoConditionsVisible.value.get(p) ??
+      !!(
+        p.video_input ||
+        p.dynamic_range ||
+        p.audio ||
+        p.served_model ||
+        p.input_ratio ||
+        p.is_exact_seconds ||
+        p.is_input_min_output
+      )
+    );
+  };
+
+  const toggleVideoConditions = (index: number) => {
+    videoConditionsVisible.value.set(
+      formData.value.video_generation[index],
+      !isVideoConditionsVisible(index)
+    );
+  };
+
   const activeKey = ref();
   const lastLength = ref(0);
 
@@ -1697,6 +1991,17 @@
   };
 
   defineExpose({ validate });
+
+  const handleAudioAddonAdd = () => {
+    if (!formData.value.audio.addons) {
+      formData.value.audio.addons = [];
+    }
+    formData.value.audio.addons.push({ name: '', ratio: undefined });
+  };
+
+  const handleAudioAddonDel = (index: number) => {
+    formData.value.audio.addons?.splice(index, 1);
+  };
 
   const handleTextPricingAdd = (s?: string) => {
     const textPricing: TextPricing = {
@@ -2560,6 +2865,31 @@
     width: 239px;
   }
 
+  .pricing-form-item--video :deep(.arco-form-item-content-flex) {
+    flex-wrap: wrap;
+  }
+
+  .pricing-video-conditions {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  :deep(.pricing-select--video-condition) {
+    width: 118px;
+  }
+
+  .pricing-input--video-served-model {
+    width: 180px;
+  }
+
+  .pricing-input--video-input-price {
+    width: 239px;
+  }
+
   :deep(.pricing-select--image-mode) {
     width: 95px;
   }
@@ -2607,6 +2937,22 @@
 
   .input {
     width: 762px;
+  }
+
+  .pricing-input--cache-ttl {
+    width: 135px;
+  }
+
+  .pricing-input--cache-ttl-tiered {
+    width: 93px;
+  }
+
+  .pricing-input--cache-ttl-gt {
+    width: 62px;
+  }
+
+  .pricing-input--cache-ttl-lte {
+    width: 113px;
   }
 
   .pricing-text-cache-read-ratio {
