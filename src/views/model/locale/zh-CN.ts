@@ -157,6 +157,7 @@ export default {
   'model.label.video_generation.served_model': '实际服务型号',
   'model.label.video_generation.input_ratio': '输入视频价格',
   'model.label.video_generation.is_exact_seconds': '按小数秒计费',
+  'model.label.video_generation.is_input_min_output': '输入不足输出按输出计',
   'model.label.video_generation.input': '输入',
   'model.label.video_generation.output': '输出',
   'model.label.search.context_size': '上下文大小',

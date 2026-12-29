@@ -92,6 +92,7 @@ export interface VideoGenerationPricing {
   served_model?: string;
   input_ratio?: any;
   is_exact_seconds?: boolean;
+  is_input_min_output?: boolean;
 }
 
 export interface SearchPricing {

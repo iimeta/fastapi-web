@@ -1350,6 +1350,11 @@
               >
                 {{ $t('model.label.video_generation.is_exact_seconds') }}
               </a-checkbox>
+              <a-checkbox
+                v-model="formData.video_generation[index].is_input_min_output"
+              >
+                {{ $t('model.label.video_generation.is_input_min_output') }}
+              </a-checkbox>
             </template>
           </div>
         </a-form-item>
@@ -1755,7 +1760,8 @@
         p.audio ||
         p.served_model ||
         p.input_ratio ||
-        p.is_exact_seconds
+        p.is_exact_seconds ||
+        p.is_input_min_output
       )
     );
   };

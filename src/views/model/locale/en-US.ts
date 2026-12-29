@@ -157,6 +157,7 @@ export default {
   'model.label.video_generation.served_model': 'Served Model',
   'model.label.video_generation.input_ratio': 'Input Video Price',
   'model.label.video_generation.is_exact_seconds': 'Bill Fractional Seconds',
+  'model.label.video_generation.is_input_min_output': 'Bill Input at Least as Output',
   'model.label.video_generation.input': 'Input',
   'model.label.video_generation.output': 'Output',
   'model.label.search.context_size': 'Context Size',

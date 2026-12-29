@@ -290,6 +290,7 @@ export interface VideoTask {
   storage_expires_at: number;
   storage_expired_delete: boolean;
   is_show_upstream_cost: boolean;
+  sand_rate_limit: number;
 }
 
 export interface FileTask {
