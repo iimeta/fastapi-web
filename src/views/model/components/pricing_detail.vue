@@ -116,6 +116,20 @@
         />
         / M
       </template>
+      <template #write_30m_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_30m_ratio"
+        />
+        / M
+      </template>
+      <template #write_12h_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_12h_ratio"
+        />
+        / M
+      </template>
     </a-table>
 
     <!-- 音频 -->
@@ -279,6 +293,20 @@
         <Quota
           :currency-symbol="props.modelValue?.currency_symbol"
           :model-value="record.write_1h_ratio"
+        />
+        / M
+      </template>
+      <template #write_30m_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_30m_ratio"
+        />
+        / M
+      </template>
+      <template #write_12h_ratio="{ record }">
+        <Quota
+          :currency-symbol="props.modelValue?.currency_symbol"
+          :model-value="record.write_12h_ratio"
         />
         / M
       </template>
@@ -565,6 +593,7 @@
 </template>
 
 <script lang="ts" setup>
+  import { hasCacheTTLPrice } from '@/utils/cache-ttl';
   import { ref, watch, computed } from 'vue';
   import { useI18n } from 'vue-i18n';
   import useVideoPricing from '@/hooks/video-pricing';
@@ -808,6 +837,24 @@
               },
             ]
           : []),
+        ...(hasCacheTTLPrice(textCachePricing.value)
+          ? [
+              {
+                title: t('model.label.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('model.label.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
       ],
     },
   ]);
@@ -967,6 +1014,24 @@
                 title: t('model.label.tiered.write_1h_ratio'),
                 dataIndex: 'write_1h_ratio',
                 slotName: 'write_1h_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+            ]
+          : []),
+        ...(hasCacheTTLPrice(tieredTextCachePricing.value)
+          ? [
+              {
+                title: t('model.label.tiered.write_30m_ratio'),
+                dataIndex: 'write_30m_ratio',
+                slotName: 'write_30m_ratio',
+                align: 'center' as const,
+                width: 100,
+              },
+              {
+                title: t('model.label.tiered.write_12h_ratio'),
+                dataIndex: 'write_12h_ratio',
+                slotName: 'write_12h_ratio',
                 align: 'center' as const,
                 width: 100,
               },

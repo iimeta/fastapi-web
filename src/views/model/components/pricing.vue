@@ -366,12 +366,13 @@
             allow-clear
             class="pricing-field--spaced"
             :class="{
-              'pricing-text-cache-read-ratio': !isClaudeProvider,
+              'pricing-text-cache-read-ratio': !isClaudeProvider && !isCacheTTL,
               'pricing-input--compact': isClaudeProvider,
+              'pricing-input--cache-ttl': isCacheTTL,
             }"
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="!isClaudeProvider"
@@ -381,10 +382,14 @@
             :max="9999999999999"
             :parser="parsePrice"
             allow-clear
-            class="pricing-text-cache-write-ratio"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl pricing-field--spaced'
+                : 'pricing-text-cache-write-ratio'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="isClaudeProvider"
@@ -411,6 +416,30 @@
           >
             <template #prefix> {{ cs }} </template>
             <template #append> / M </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            v-model="formData.text_cache[index].write_30m_ratio"
+            :placeholder="$t('model.placeholder.write_30m_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl pricing-field--spaced"
+          >
+            <template #prefix> {{ cs }} </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            v-model="formData.text_cache[index].write_12h_ratio"
+            :placeholder="$t('model.placeholder.write_12h_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl"
+          >
+            <template #prefix> {{ cs }} </template>
           </a-input-number>
           <a-button
             type="primary"
@@ -778,9 +807,10 @@
             hide-button
             :class="{
               'pricing-input-number--smallish pricing-field--spaced':
-                !isClaudeProvider,
+                !isClaudeProvider && !isCacheTTL,
               'pricing-input-number--tiny pricing-field--spaced-sm':
-                isClaudeProvider,
+                isClaudeProvider || isCacheTTL,
+              'pricing-input--cache-ttl-gt': isCacheTTL,
             }"
           >
           </a-input-number>
@@ -795,9 +825,10 @@
             hide-button
             :class="{
               'pricing-input-number--medium-lg pricing-field--offset':
-                !isClaudeProvider,
+                !isClaudeProvider && !isCacheTTL,
               'pricing-input-number--small pricing-field--offset-both':
-                isClaudeProvider,
+                isClaudeProvider || isCacheTTL,
+              'pricing-input--cache-ttl-lte': isCacheTTL,
             }"
           >
             <template #append> / k </template>
@@ -824,10 +855,15 @@
             :max="9999999999999"
             :parser="parsePrice"
             hide-button
-            class="pricing-field--spaced pricing-input-number--cache"
+            class="pricing-field--spaced"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl-tiered'
+                : 'pricing-input-number--cache'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="!isClaudeProvider"
@@ -838,10 +874,14 @@
             :max="9999999999999"
             :parser="parsePrice"
             hide-button
-            class="pricing-input-number--cache"
+            :class="
+              isCacheTTL
+                ? 'pricing-input--cache-ttl-tiered pricing-field--spaced'
+                : 'pricing-input-number--cache'
+            "
           >
             <template #prefix> {{ cs }} </template>
-            <template #append> / M </template>
+            <template v-if="!isCacheTTL" #append> / M </template>
           </a-input-number>
           <a-input-number
             v-if="isClaudeProvider"
@@ -869,6 +909,32 @@
           >
             <template #prefix> {{ cs }} </template>
             <template #append> / M </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            :key="'ttc-write-30m-' + index"
+            v-model="formData.tiered_text_cache[index].write_30m_ratio"
+            :placeholder="$t('model.placeholder.write_30m_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl-tiered pricing-field--spaced"
+          >
+            <template #prefix> {{ cs }} </template>
+          </a-input-number>
+          <a-input-number
+            v-if="isCacheTTL"
+            :key="'ttc-write-12h-' + index"
+            v-model="formData.tiered_text_cache[index].write_12h_ratio"
+            :placeholder="$t('model.placeholder.write_12h_ratio')"
+            :min="0"
+            :max="9999999999999"
+            :parser="parsePrice"
+            hide-button
+            class="pricing-input--cache-ttl-tiered"
+          >
+            <template #prefix> {{ cs }} </template>
           </a-input-number>
           <a-button
             type="primary"
@@ -1594,6 +1660,7 @@
   import { useAppStore } from '@/store';
   import { parsePrice } from '@/utils/common';
   import { ProviderList, queryProviderList } from '@/api/provider';
+  import { hasCacheTTLPrice, isCacheTTLProvider } from '@/utils/cache-ttl';
   import {
     Pricing,
     TextPricing,
@@ -1632,6 +1699,15 @@
       name.includes('anthropic')
     );
   });
+
+  // 切换提供商后仍显示已配置的分档价格, 避免看不到却在计费
+  const isCacheTTL = computed(
+    () =>
+      !isClaudeProvider.value &&
+      (isCacheTTLProvider(provider.value?.code, provider.value?.name) ||
+        hasCacheTTLPrice(formData.value.text_cache) ||
+        hasCacheTTLPrice(formData.value.tiered_text_cache))
+  );
 
   const migrateCacheWriteRatio = () => {
     if (!isClaudeProvider.value) return;
@@ -2861,6 +2937,22 @@
 
   .input {
     width: 762px;
+  }
+
+  .pricing-input--cache-ttl {
+    width: 135px;
+  }
+
+  .pricing-input--cache-ttl-tiered {
+    width: 93px;
+  }
+
+  .pricing-input--cache-ttl-gt {
+    width: 62px;
+  }
+
+  .pricing-input--cache-ttl-lte {
+    width: 113px;
   }
 
   .pricing-text-cache-read-ratio {

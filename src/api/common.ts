@@ -28,6 +28,8 @@ export interface CachePricing {
   write_ratio?: any;
   write_5m_ratio?: any;
   write_1h_ratio?: any;
+  write_30m_ratio?: any;
+  write_12h_ratio?: any;
   mode?: string;
   gt?: any;
   lte?: any;
@@ -166,6 +168,8 @@ export interface CacheSpend {
   write_tokens: number;
   write_5m_tokens: number;
   write_1h_tokens: number;
+  write_30m_tokens?: number;
+  write_12h_tokens?: number;
   spend_tokens: number;
 }
 
